@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>北海道粉雪手冊｜12.17–12.22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    --g-bg: var(--background, #F4F7FA);
+    --g-surface: var(--card, #FFFFFF);
+    --g-surface-soft: var(--muted, #EAF0F6);
+    --g-ink: var(--foreground, #102033);
+    --g-muted: var(--muted-foreground, #52657A);
+    --g-line: var(--border, #DCE5EF);
+    --g-ski: #0F52BA;
+    --g-otaru: #0B7A75;
+    --g-torii: #C9382B;
+    --g-curry: #C46A1A;
+    --g-violet: #6246B8;
+    --g-hero-fg: #F7FAFC;
+    --g-hero-muted: #A9C1DC;
+    --g-radius: var(--radius, 14px);
+    --g-font-display: 'Outfit', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --g-font-body: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    margin: 0;
+    padding: 0;
+    background: var(--g-bg);
+    color: var(--g-ink);
+    font-family: var(--g-font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      --g-bg: var(--background, #0C131D);
+      --g-surface: var(--card, #131E2E);
+      --g-surface-soft: var(--muted, #1A283C);
+      --g-ink: var(--foreground, #EDF2F8);
+      --g-muted: var(--muted-foreground, #95A7BC);
+      --g-line: var(--border, #23344A);
+      --g-ski: #5B9BFF;
+      --g-otaru: #2EC4B6;
+      --g-torii: #F06458;
+      --g-curry: #F2A65A;
+      --g-violet: #A78BFA;
+    }
+  }
+
+  a { color: var(--g-ski); text-decoration: none; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--g-ski);
+    outline-offset: 2px;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, #0B1B31 0%, #15345B 58%, #1C4B78 100%);
+    color: var(--g-hero-fg);
+    border-radius: var(--g-radius);
+    padding: 22px 20px 18px;
+  }
+  .hero-contours {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-dates {
+    font-family: var(--g-font-display);
+    font-size: clamp(28px, 7vw, 40px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .hero-title {
+    margin: 4px 0 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #DCE9F7;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(6px);
+    min-height: 38px;
+  }
+  .hero-map-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+  .ticket-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  @media (max-width: 560px) {
+    .ticket-strip { grid-template-columns: 1fr; gap: 8px; }
+  }
+  .ticket-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .ticket-label { font-size: 12px; color: var(--g-hero-muted); }
+  .ticket-val { font-family: var(--g-font-display); font-size: 15px; font-weight: 700; color: #FFFFFF; }
+  .ticket-sub { font-size: 12px; color: #C7D9EC; }
+
+  .swap-dock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(8, 20, 36, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .swap-copy { font-size: 13px; color: #E2EEF9; line-height: 1.45; }
+  .swap-copy strong { color: #FFFFFF; }
+  .swap-toggle {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 3px;
+  }
+  @media (max-width: 560px) {
+    .swap-toggle { width: 100%; }
+    .swap-toggle button { flex: 1; }
+  }
+  .swap-toggle button {
+    border: none;
+    background: transparent;
+    color: #D2E3F4;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: var(--g-font-body);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 38px;
+  }
+  .swap-toggle button.active { background: #FFFFFF; color: #0D1F38; }
+
+  /* STICKY NAV */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--g-bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--g-line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mode-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .mode-btn {
+    border: 1px solid var(--g-line);
+    background: var(--g-surface);
+    color: var(--g-muted);
+    font-family: var(--g-font-body);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    min-height: 42px;
+    white-space: nowrap;
+  }
+  .mode-btn.active {
+    background: var(--g-ink);
+    color: var(--g-bg);
+    border-color: var(--g-ink);
+  }
+  .day-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .day-strip::-webkit-scrollbar { display: none; }
+  .day-chip {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    padding: 7px 11px;
+    border-radius: 11px;
+    border: 1px solid var(--g-line);
+    background: var(--g-surface);
+    color: var(--g-ink);
+    cursor: pointer;
+    font-family: var(--g-font-body);
+  }
+  .day-chip-date { font-family: var(--g-font-display); font-size: 13px; font-weight: 800; line-height: 1.15; }
+  .day-chip-label { font-size: 11.5px; color: var(--g-muted); margin-top: 2px; white-space: nowrap; }
+  .day-chip.active { background: var(--g-ski); border-color: var(--g-ski); color: #FFFFFF; }
+  .day-chip.active .day-chip-label { color: rgba(255,255,255,0.88); }
+  .day-chip.is-otaru.active { background: var(--g-otaru); border-color: var(--g-otaru); }
+  .day-chip.is-shrine.active { background: var(--g-torii); border-color: var(--g-torii); }
+
+  /* ITINERARY */
+  .days-wrap { display: flex; flex-direction: column; gap: 22px; }
+  .day-block {
+    background: var(--g-surface);
+    border: 1px solid var(--g-line);
+    border-radius: var(--g-radius);
+    overflow: hidden;
+  }
+  .day-head {
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--g-line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .day-head-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .day-date-big {
+    font-family: var(--g-font-display);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .day-weekday { font-family: var(--g-font-body); font-size: 14px; font-weight: 600; color: var(--g-muted); }
+  .day-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--g-surface-soft);
+    color: var(--g-ink);
+  }
+  .day-pill.ski { background: color-mix(in srgb, var(--g-ski) 14%, var(--g-surface)); color: var(--g-ski); }
+  .day-pill.otaru { background: color-mix(in srgb, var(--g-otaru) 15%, var(--g-surface)); color: var(--g-otaru); }
+  .day-pill.shrine { background: color-mix(in srgb, var(--g-torii) 14%, var(--g-surface)); color: var(--g-torii); }
+  .day-summary { margin: 0; font-size: 15.5px; font-weight: 700; line-height: 1.4; }
+  .day-tip { margin: 0; font-size: 13px; color: var(--g-muted); }
+
+  .steps { display: flex; flex-direction: column; }
+  .step {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--g-line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .step-time { font-family: var(--g-font-display); font-size: 14px; font-weight: 700; color: var(--g-ski); }
+  .step.is-booked .step-time { color: var(--g-torii); }
+  .step.is-otaru .step-time { color: var(--g-otaru); }
+  .step-flag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--g-torii) 14%, var(--g-surface));
+    color: var(--g-torii);
+  }
+  .step-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
+  .step-body { margin: 0; font-size: 14.5px; color: var(--g-muted); max-width: 66ch; }
+  .step-body strong { color: var(--g-ink); font-weight: 600; }
+
+  .place-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .place-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    min-height: 40px;
+    border-radius: 10px;
+    background: var(--g-surface-soft);
+    color: var(--g-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid var(--g-line);
+  }
+  .place-btn:hover { border-color: var(--g-ski); color: var(--g-ski); }
+  .place-btn-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .place-btn-dist { font-family: var(--g-font-display); font-size: 12px; font-weight: 600; color: var(--g-muted); }
+
+  /* MAPS */
+  .map-panel {
+    background: var(--g-surface);
+    border: 1px solid var(--g-line);
+    border-radius: var(--g-radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .map-switch { display: flex; gap: 6px; }
+  .map-switch button {
+    flex: 1;
+    min-height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--g-line);
+    background: var(--g-surface-soft);
+    color: var(--g-muted);
+    font-family: var(--g-font-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .map-switch button.active { background: var(--g-ski); color: #FFFFFF; border-color: var(--g-ski); }
+  .filter-scroll { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .filter-scroll::-webkit-scrollbar { display: none; }
+  .f-pill {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--g-line);
+    background: var(--g-surface);
+    color: var(--g-muted);
+    font-family: var(--g-font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .f-pill.active { background: var(--g-ink); color: var(--g-bg); border-color: var(--g-ink); }
+  .svg-frame { background: var(--g-bg); border: 1px solid var(--g-line); border-radius: 12px; overflow: hidden; }
+  .svg-frame svg { display: block; width: 100%; height: auto; }
+  .map-sheet { background: var(--g-surface-soft); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .map-sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .map-sheet-name { font-size: 16px; font-weight: 700; margin: 0; }
+  .map-sheet-meta { font-size: 13px; color: var(--g-muted); margin: 0; }
+  .map-sheet-cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: var(--g-ski);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  /* DIRECTORY & GUIDE CARDS */
+  .dir-wrap, .guide-wrap { display: flex; flex-direction: column; gap: 14px; }
+  .dir-search {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--g-line);
+    background: var(--g-surface);
+    color: var(--g-ink);
+    font-family: var(--g-font-body);
+    font-size: 15px;
+  }
+  .dir-count { font-size: 13px; color: var(--g-muted); margin: 0; }
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .dir-grid { grid-template-columns: 1fr; }
+  }
+  .dir-card, .info-block {
+    background: var(--g-surface);
+    border: 1px solid var(--g-line);
+    border-radius: var(--g-radius);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .info-block h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .info-block p.lead {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--g-muted);
+  }
+  .info-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 4px;
+  }
+  .info-row {
+    padding: 12px 0;
+    border-top: 1px solid var(--g-line);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .info-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .info-name { font-size: 15px; font-weight: 700; }
+  .info-hours {
+    font-family: var(--g-font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--g-ski);
+  }
+  .info-desc { margin: 0; font-size: 13.5px; color: var(--g-muted); }
+
+  .dir-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .dir-card-name { font-size: 15.5px; font-weight: 700; margin: 0; line-height: 1.35; }
+  .dir-dist { font-family: var(--g-font-display); font-size: 12.5px; font-weight: 700; color: var(--g-muted); white-space: nowrap; padding-top: 2px; }
+  .dir-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--g-muted); }
+  .dir-cat { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--g-ink); }
+  .dir-note { margin: 0; font-size: 13.5px; color: var(--g-muted); line-height: 1.5; }
+  .dir-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--g-line);
+    font-size: 13px;
+  }
+  .dir-day { font-weight: 600; color: var(--g-muted); }
+  .dir-nav-btn { font-weight: 700; color: var(--g-ski); padding: 4px 2px; }
+
+  .hidden { display: none !important; }
+  html.is-standalone body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 12px 14px calc(36px + env(safe-area-inset-bottom, 0px));
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HERO -->
+  <header class="hero">
+    <svg class="hero-contours" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-40,220 C120,170 220,250 390,170 C540,100 660,150 840,70" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+      <path d="M-40,180 C140,120 260,210 430,130 C580,60 700,115 840,35" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+      <path d="M-40,140 C150,80 280,165 460,90 C610,25 720,75 840,5" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+      <path d="M-40,250 C180,210 310,260 510,195 C640,155 740,185 840,135" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-dates">12.17 — 12.22</h1>
+          <p class="hero-title">北海道六日滑雪與札幌美食手冊</p>
+        </div>
+        <div class="hero-actions">
+          <a class="hero-map-btn" href="https://maps.app.goo.gl/k9rpUkzy2uRnpXk76?g_st=i" target="_blank" rel="noopener">原 Google 清單</a>
+          <a class="hero-map-btn" href="https://www.google.com/maps/place/MORGANITE/@43.0588865,141.3276734,19z" target="_blank" rel="noopener">住宿位置</a>
+        </div>
+      </div>
+
+      <div class="ticket-strip">
+        <div class="ticket-cell">
+          <span class="ticket-label">去程抵達新千歲</span>
+          <span class="ticket-val">12/17 17:15</span>
+          <span class="ticket-sub">12:00 起飛（請再核對月份）</span>
+        </div>
+        <div class="ticket-cell">
+          <span class="ticket-label">回程新千歲起飛</span>
+          <span class="ticket-val">12/22 18:15</span>
+          <span class="ticket-sub">15:00 札幌站搭 JR 去機場</span>
+        </div>
+        <div class="ticket-cell">
+          <span class="ticket-label">住宿基地・必訪重點</span>
+          <span class="ticket-val">MORGANITE</span>
+          <span class="ticket-sub">12/18 羊八｜諏訪神社｜千秋庵</span>
+        </div>
+      </div>
+
+      <div class="swap-dock">
+        <div class="swap-copy" id="swapCopy">
+          <strong>天氣彈性調度：</strong>目前 12/18–19 連滑手稻，12/20 朝里川＋小樽
+        </div>
+        <div class="swap-toggle" role="tablist" aria-label="12/19 與 12/20 互換">
+          <button type="button" id="planA" class="active" onclick="setPlan('A')">19 手稻 / 20 小樽</button>
+          <button type="button" id="planB" onclick="setPlan('B')">19 小樽 / 20 手稻</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="nav-bar" aria-label="行程與檢視切換">
+    <div class="mode-row">
+      <button type="button" class="mode-btn active" id="modePlan" onclick="setSection('plan')">每日行程</button>
+      <button type="button" class="mode-btn" id="modeMap" onclick="setSection('map')">動線地圖</button>
+      <button type="button" class="mode-btn" id="modeGuide" onclick="setSection('guide')">百貨・寄板</button>
+      <button type="button" class="mode-btn" id="modeDir" onclick="setSection('dir')">37 間清單</button>
+    </div>
+    <div class="day-strip" id="dayStrip"></div>
+  </nav>
+
+  <!-- SECTION 1: ITINERARY -->
+  <main id="secPlan" class="days-wrap"></main>
+
+  <!-- SECTION 2: OFFLINE MAPS -->
+  <section id="secMap" class="map-panel hidden">
+    <div class="map-switch">
+      <button type="button" id="mBtnRegion" class="active" onclick="setMapTab('region')">廣域：雪場・小樽・機場</button>
+      <button type="button" id="mBtnCity" onclick="setMapTab('city')">札幌市區 37 個收藏點</button>
+    </div>
+
+    <div id="mapRegionBox">
+      <div class="svg-frame">
+        <svg viewBox="0 0 800 360" role="img" aria-label="小樽、朝里川、手稻、札幌與新千歲動線圖">
+          <path d="M0,0 L800,0 L800,66 Q580,78 430,68 Q240,56 125,92 Q50,112 0,100 Z" fill="color-mix(in srgb, var(--g-ski) 11%, transparent)"/>
+          <text x="28" y="38" font-size="13" font-weight="700" fill="var(--g-muted)">石狩灣（日本海）— 晴天從朝里川雪道可遠眺海景</text>
+
+          <path d="M88,136 L228,148 L398,164 L548,184 L718,274" fill="none" stroke="var(--g-line)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M88,136 L228,148 L398,164 L548,184 L718,274" fill="none" stroke="var(--g-ink)" stroke-width="2" stroke-dasharray="6 5" opacity="0.5"/>
+
+          <path d="M228,148 L215,264" fill="none" stroke="var(--g-otaru)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M88,136 Q122,222 215,264" fill="none" stroke="var(--g-otaru)" stroke-width="3" stroke-dasharray="6 4"/>
+          <path d="M398,164 L388,264" fill="none" stroke="var(--g-ski)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M548,184 L568,118" fill="none" stroke="var(--g-torii)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M548,184 L490,236" fill="none" stroke="var(--g-torii)" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+          <g font-size="12" font-weight="700">
+            <rect x="260" y="128" width="104" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-line)"/>
+            <text x="312" y="144" text-anchor="middle" fill="var(--g-ink)">JR 約 21 分</text>
+
+            <rect x="428" y="144" width="90" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-line)"/>
+            <text x="473" y="160" text-anchor="middle" fill="var(--g-ink)">JR 16 分</text>
+
+            <rect x="594" y="198" width="134" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-line)"/>
+            <text x="661" y="214" text-anchor="middle" fill="var(--g-ink)">快速 Airport 38 分</text>
+
+            <rect x="64" y="204" width="130" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-otaru)"/>
+            <text x="129" y="220" text-anchor="middle" fill="var(--g-otaru)">13號巴士 30分進小樽</text>
+
+            <rect x="234" y="196" width="94" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-otaru)"/>
+            <text x="281" y="212" text-anchor="middle" fill="var(--g-otaru)">13號 15 分</text>
+
+            <rect x="400" y="206" width="92" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-ski)"/>
+            <text x="446" y="222" text-anchor="middle" fill="var(--g-ski)">巴士 20 分</text>
+          </g>
+
+          <circle cx="88" cy="136" r="11" fill="var(--g-otaru)" stroke="var(--g-surface)" stroke-width="3"/>
+          <text x="88" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="var(--g-ink)">小樽運河</text>
+          <text x="88" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="var(--g-muted)" id="regOtaru">12/20 下午～晚</text>
+
+          <circle cx="228" cy="148" r="7" fill="var(--g-surface)" stroke="var(--g-otaru)" stroke-width="3"/>
+          <text x="228" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="var(--g-ink)">JR 小樽築港</text>
+
+          <circle cx="215" cy="264" r="12" fill="var(--g-otaru)" stroke="var(--g-surface)" stroke-width="3"/>
+          <text x="215" y="295" text-anchor="middle" font-size="14" font-weight="800" fill="var(--g-ink)">朝里川溫泉滑雪場</text>
+          <text x="215" y="313" text-anchor="middle" font-size="12" fill="var(--g-muted)" id="regAsari">12/20 上午（巴士約 1 小時 1 班）</text>
+
+          <circle cx="398" cy="164" r="7" fill="var(--g-surface)" stroke="var(--g-ski)" stroke-width="3"/>
+          <text x="398" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="var(--g-ink)">JR 手稻站</text>
+
+          <circle cx="388" cy="264" r="12" fill="var(--g-ski)" stroke="var(--g-surface)" stroke-width="3"/>
+          <text x="388" y="295" text-anchor="middle" font-size="14" font-weight="800" fill="var(--g-ink)">札幌手稻滑雪場</text>
+          <text x="388" y="313" text-anchor="middle" font-size="12" fill="var(--g-muted)" id="regTeine">12/18・12/19（距札幌最近）</text>
+
+          <circle cx="568" cy="118" r="9.5" fill="var(--g-torii)" stroke="var(--g-surface)" stroke-width="2.5"/>
+          <text x="582" y="114" font-size="13" font-weight="800" fill="var(--g-torii)">札幌諏訪神社（首選）</text>
+          <text x="582" y="130" font-size="11.5" fill="var(--g-muted)">札幌站北側・緊鄰北海道大學</text>
+
+          <circle cx="548" cy="184" r="13" fill="var(--g-torii)" stroke="var(--g-surface)" stroke-width="3"/>
+          <text x="564" y="176" font-size="14" font-weight="800" fill="var(--g-ink)">MORGANITE</text>
+          <text x="564" y="192" font-size="12" fill="var(--g-muted)">札幌西 18 丁目基地</text>
+
+          <circle cx="490" cy="236" r="8" fill="var(--g-surface)" stroke="var(--g-torii)" stroke-width="3"/>
+          <text x="490" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--g-ink)">北海道神宮（次選）</text>
+          <text x="490" y="278" text-anchor="middle" font-size="11" fill="var(--g-muted)">西18丁目搭 1 站</text>
+
+          <circle cx="718" cy="274" r="12" fill="var(--g-ink)" stroke="var(--g-surface)" stroke-width="3"/>
+          <text x="718" y="305" text-anchor="middle" font-size="14" font-weight="800" fill="var(--g-ink)">新千歲機場</text>
+          <text x="718" y="323" text-anchor="middle" font-size="12" fill="var(--g-muted)">12/17 17:15 抵｜12/22 18:15 飛</text>
+        </svg>
+      </div>
+    </div>
+
+    <div id="mapCityBox" class="hidden">
+      <div class="filter-scroll" id="mapDayPills" style="margin-bottom: 10px;">
+        <button type="button" class="f-pill active" onclick="setMapDay('ALL', this)">全部 37 點</button>
+        <button type="button" class="f-pill" onclick="setMapDay('D1', this)">D1 圓山晚餐</button>
+        <button type="button" class="f-pill" onclick="setMapDay('D2', this)">D2 羊八・薄野</button>
+        <button type="button" class="f-pill" onclick="setMapDay('D3', this)">D3 狸小路・湯咖哩</button>
+        <button type="button" class="f-pill" onclick="setMapDay('D5', this)">D5 千秋庵・市區</button>
+        <button type="button" class="f-pill" onclick="setMapDay('D6', this)">D6 諏訪神社・札幌站</button>
+      </div>
+      <div class="svg-frame" style="margin-bottom: 12px;">
+        <svg id="citySvg" viewBox="0 0 700 480" role="img" aria-label="札幌市區 37 個收藏點位置分佈圖"></svg>
+      </div>
+      <div class="map-sheet" id="mapSheet"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: DEPARTMENT STORES, SKI STORAGE & EXTRA PICKS -->
+  <section id="secGuide" class="guide-wrap hidden">
+
+    <!-- Ski Board Storage -->
+    <article class="info-block">
+      <h2>雪板與行李存放攻略（黑貓大通營業所＋替代方案）</h2>
+      <p class="lead">去滑雪最怕滑完還要扛雪板逛街或趕飛機，以下四個存放點依動線整理：</p>
+      <div class="info-list">
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">1. 雅瑪多運輸 札幌大通營業所（黑貓・你的首選）</span>
+            <span class="info-hours">08:00 – 20:00</span>
+          </div>
+          <p class="info-desc"><strong>地址：</strong>南 2 條西 4 丁目 7-1（狸小路旁）。支援<strong>當日臨時寄放（手荷物預かり）</strong>，逛大通／狸小路非常順。<strong>如果要直接用「滑雪宅急便」寄去新千歲機場：建議提前 2 天寄出（最晚 12/20 晚上前）</strong>，且雪板必須裝專用保護袋（營業所現場有賣，約 ¥400–¥600；便利超商不收雪板）。</p>
+          <div class="place-links"><a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%A4%E3%83%9E%E3%83%88%E9%81%8B%E8%BC%B8+%E6%9C%AD%E5%B9%8C%E5%A4%A7%E9%80%9A%E5%96%B6%E6%A5%AD%E6%89%80" target="_blank" rel="noopener">開 Google 地圖</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">2. JR 札幌站「手荷物一時預り所」＆特大置物櫃（最後一天最推薦）</span>
+            <span class="info-hours">約 08:00 – 20:00</span>
+          </div>
+          <p class="info-desc">12/22 退房當天若沒提前寄機場，<strong>直接放 JR 札幌站人工寄放處最順路</strong>：去完諏訪神社、買完大丸伴手禮，原站領板子直接跳上 15:00 JR 快速 Airport，不用多跑大通拿裝備。</p>
+          <div class="place-links"><a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=JR%E6%9C%AD%E5%B9%8C%E9%A7%85+%E6%89%8B%E8%8D%B7%E7%89%A9%E4%B8%80%E6%99%82%E9%A0%90%E3%82%8A%E6%89%80" target="_blank" rel="noopener">開 Google 地圖</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">3. ecbo cloak App（札幌站／大通周邊合作店家）</span>
+            <span class="info-hours">依預約店家</span>
+          </div>
+          <p class="info-desc">線上可先預約支援「大型行李／雪板」的商店或寄放櫃位，尖峰雪季不用賭現場置物櫃有沒有空位。</p>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">4. JR 小樽站人工寄放／大型置物櫃</span>
+            <span class="info-hours">12/20 朝里川用</span>
+          </div>
+          <p class="info-desc">如果去朝里川滑雪是自備板子，下山進小樽站時可先把雪板寄在車站，輕鬆逛堺町通與運河夜景。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Department Stores -->
+    <article class="info-block">
+      <h2>百貨公司營業時間（由近到遠・含住宿旁推薦）</h2>
+      <p class="lead">日本百貨商場大多 19:00–20:00 就關門（餐廳與超市較晚），建議先逛賣場再吃晚餐：</p>
+      <div class="info-list">
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">MARUYAMA CLASS（離 MORGANITE 最近！）</span>
+            <span class="info-hours">10:00–20:00（超市 07:00–23:00）</span>
+          </div>
+          <p class="info-desc">東西線「圓山公園站」直結（距住宿 1 站或步行 10 分）。餐廳至 22:00，B1 MaxValu 超市開到 23:00，滑完雪回住宿買水、水果、宵夜最方便。</p>
+          <div class="place-links"><a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=MARUYAMA+CLASS+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">開 Google 地圖</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">moyuk SAPPORO（大通・狸小路交界・最新地標）</span>
+            <span class="info-hours">10:00–22:00（LOFT 至 21:00）</span>
+          </div>
+          <p class="info-desc">營業最晚的商場之一！樓上有 <strong>AOAO SAPPORO 都市水族館</strong>（開到 22:00）、大型 LOFT 生活雜貨與質感餐飲，滑完雪晚上來逛超剛好。</p>
+          <div class="place-links"><a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=moyuk+SAPPORO" target="_blank" rel="noopener">開 Google 地圖</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">札幌 PARCO（大通・潮流選物）</span>
+            <span class="info-hours">10:00–20:00（餐廳至 22:45）</span>
+          </div>
+          <p class="info-desc">西 18 丁目搭東西線 2 站到大通即達。年輕潮流品牌、戶外服飾、動漫與咖啡廳齊全。</p>
+          <div class="place-links"><a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8CPARCO" target="_blank" rel="noopener">開 Google 地圖</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">丸井今井札幌本店 ＆ 札幌三越（大通老牌百貨）</span>
+            <span class="info-hours">10:00/10:30 – 19:00/19:30</span>
+          </div>
+          <p class="info-desc">大通站直結，地下美食街（デパ地下）與日系精品極強。<strong>注意打烊較早（三越一般樓層 19:00、丸井今井 19:30）</strong>。</p>
+          <div class="place-links">
+            <a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E4%BA%95%E4%BB%8A%E4%BA%95%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">丸井今井地圖</a>
+            <a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E4%B8%89%E8%B6%8A" target="_blank" rel="noopener">札幌三越地圖</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">大丸札幌店 ＆ Stellar Place（JR 札幌站直結）</span>
+            <span class="info-hours">10:00–20:00（餐廳至 22:00/23:00）</span>
+          </div>
+          <p class="info-desc">伴手禮與日牌一站買齊！大丸 B1 有 <strong>Norseman 生ノースマン</strong> 與 <strong>札幌農學校</strong>；Stellar Place 1F「北海道四季 Marche」同樣能買齊札幌農學校，6F 有十勝豚丼いっぴん。</p>
+          <div class="place-links">
+            <a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E6%9C%AD%E5%B9%8C%E5%BA%97" target="_blank" rel="noopener">大丸札幌地圖</a>
+            <a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9" target="_blank" rel="noopener">Stellar Place 地圖</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Extra Photo & Shopping Picks -->
+    <article class="info-block">
+      <h2>額外推薦：12 月札幌必拍景點＆伴手禮好去處</h2>
+      <p class="lead">避開繞遠路，精選 6 個跟你的動線超順的冬季打卡點：</p>
+      <div class="info-list">
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">北海道廳舊本廳舍（紅磚廳舍）</span>
+            <span class="info-hours">08:45–21:00</span>
+          </div>
+          <p class="info-desc">2025 年 7 月才剛整修重新開館！雪地配紅磚超好拍，1F 還有白色戀人全新概念店「Akarenga sweets labo」限定現烤紅磚三明治餅乾，位在札幌站與大通之間。</p>
+          <div class="place-links"><a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%E5%BA%81%E6%97%A7%E6%9C%AC%E5%BA%81%E8%88%8E" target="_blank" rel="noopener">開 Google 地圖</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">北海道大學校園（銀杏並木冬雪）＆ 札幌農學校伴手禮</span>
+            <span class="info-hours">校園自由散步</span>
+          </div>
+          <p class="info-desc">就在<strong>札幌諏訪神社</strong>附近！冬天白雪覆蓋的銀杏大道與古蹟建築極美；如果想買原名「札幌農學校」的牛奶餅乾／現烤起司蛋糕，JR 札幌站「北海道四季 Marche」、大丸與新千歲機場工廠店品項最完整。</p>
+          <div class="place-links">
+            <a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%E5%A4%A7%E5%AD%B8+%E9%8A%80%E6%9D%8F%E4%B8%A6%E6%9C%A8" target="_blank" rel="noopener">北海道大學地圖</a>
+            <a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E8%BE%B2%E5%AD%B8%E6%A0%A1+%E6%9C%AD%E5%B9%8C%E9%A7%85" target="_blank" rel="noopener">札幌農學校門市</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">大通公園白色燈樹節 ＆ 慕尼黑聖誕市集</span>
+            <span class="info-hours">12 月限定點燈</span>
+          </div>
+          <p class="info-desc">12 月正值聖誕市集與白色燈樹節，傍晚 16:30 點燈後配札幌電視塔拍起來超有北海道冬天氛圍。</p>
+          <div class="place-links"><a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92+%E6%9C%AD%E5%B9%8C%E3%83%86%E3%83%AC%E3%83%93%E5%A1%94" target="_blank" rel="noopener">開 Google 地圖</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">藻岩山夜景（日本新三大夜景）</span>
+            <span class="info-hours">冬季纜車至 22:00</span>
+          </div>
+          <p class="info-desc">離 MORGANITE 其實不遠（往南搭市電或計程車約 12 分到山麓站），晴朗夜晚俯瞰整片雪白札幌市夜景很震撼。</p>
+          <div class="place-links"><a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%97%BB%E5%B2%A9%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4" target="_blank" rel="noopener">開 Google 地圖</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">白色戀人公園（東西線直達）</span>
+            <span class="info-hours">10:00–17:00（點燈至晚間）</span>
+          </div>
+          <p class="info-desc">從住宿的西 18 丁目站搭東西線一路往西到終點「宮之澤站」免轉車，冬季歐式城堡點燈非常夢幻。</p>
+          <div class="place-links"><a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E3%81%84%E6%81%8B%E4%BA%BA%E3%83%91%E3%83%BC%E3%82%AF" target="_blank" rel="noopener">開 Google 地圖</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-top">
+            <span class="info-name">小樽船見坂（情書電影經典海景斜坡）</span>
+            <span class="info-hours">12/20 順訪小樽</span>
+          </div>
+          <p class="info-desc">就在 JR 小樽站旁邊走 3 分鐘，往下能同時拍到覆雪斜坡、鐵道與石狩灣海面，逛小樽前順手拍一張很值得。</p>
+          <div class="place-links"><a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%A8%BD+%E8%88%B9%E8%A6%8B%E5%9D%82" target="_blank" rel="noopener">開 Google 地圖</a></div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- SECTION 4: 37 SAVED PLACES -->
+  <section id="secDir" class="dir-wrap hidden">
+    <input type="search" class="dir-search" id="dirSearch" placeholder="搜尋店名、湯咖哩、諏訪神社、千秋庵..." oninput="renderDirectory()">
+    <div class="filter-scroll" id="catPills">
+      <button type="button" class="f-pill active" onclick="setCat('ALL', this)">全部 37</button>
+      <button type="button" class="f-pill" onclick="setCat('curry', this)">湯咖哩 6</button>
+      <button type="button" class="f-pill" onclick="setCat('seafood', this)">海鮮壽司 8</button>
+      <button type="button" class="f-pill" onclick="setCat('meal', this)">烤肉正餐 5</button>
+      <button type="button" class="f-pill" onclick="setCat('cafe', this)">甜點咖啡 10</button>
+      <button type="button" class="f-pill" onclick="setCat('sight', this)">神社景點 4</button>
+      <button type="button" class="f-pill" onclick="setCat('util', this)">住宿裝備 4</button>
+    </div>
+    <p class="dir-count" id="dirCount"></p>
+    <div class="dir-grid" id="dirGrid"></div>
+  </section>
+
+</div>
+
+<script>
+const PLACES = [{"id": 1, "name": "室蘭やきとり 鳥辰 狸小路店", "lat": 43.0568671, "lng": 141.3512088, "cat": "meal", "zone": "狸小路 5 丁目", "day": "D3・D5", "note": "室蘭豚肉洋蔥串燒配黃芥末，狸小路人氣居酒屋", "dist": 1.91}, {"id": 2, "name": "Professor Maruyama Curry（圓山教授）", "lat": 43.0535468, "lng": 141.3260933, "cat": "curry", "zone": "圓山・西18丁目", "day": "D1・D6", "note": "離住宿走路 7 分鐘，濃郁蝦高湯海鮮咖哩，營業到 22:00", "dist": 0.62}, {"id": 3, "name": "雅瑪多運輸 札幌大通營業所", "lat": 43.0575048, "lng": 141.351731, "cat": "util", "zone": "大通・狸小路", "day": "D4・D5・D6", "note": "08:00–20:00｜提供雪板臨時寄放；若要寄新千歲機場須提前 2 天（需保護袋）", "dist": 1.94}, {"id": 4, "name": "Sapporo Dominica（札幌ドミニカ）", "lat": 43.0547818, "lng": 141.3543874, "cat": "curry", "zone": "薄野", "day": "D2・D3", "note": "薄野人氣湯咖哩，四種湯底可選，離羊八步行 5 分鐘", "dist": 2.2}, {"id": 5, "name": "根室杉山水產 UME堂", "lat": 43.0705934, "lng": 141.3203261, "cat": "seafood", "zone": "場外市場", "day": "D5", "note": "場外市場水產直營海鮮丼，從住宿搭車只要 5 分鐘", "dist": 1.43}, {"id": 6, "name": "北海道神宮（原札幌神社）", "lat": 43.054333, "lng": 141.3077928, "cat": "sight", "zone": "圓山公園", "day": "D6（次選）", "note": "次選神社！西18丁目搭 1 站即達；12 月 07:00–16:00（御守 09:00 開）", "dist": 1.71}, {"id": 7, "name": "Donguri Odori（どんぐり 大通店）", "lat": 43.0603912, "lng": 141.3556338, "cat": "cafe", "zone": "大通", "day": "D5", "note": "札幌國民麵包店，招牌竹輪麵包，在大通 Le Trois 一樓", "dist": 2.26}, {"id": 8, "name": "Suwa Shrine（札幌諏訪神社）", "lat": 43.0758455, "lng": 141.3537926, "cat": "sight", "zone": "札幌站北側", "day": "D6（首選）", "note": "首選神社！花手水、長尾山雀御守、剪紙／透明御朱印（社務所 09:00–17:00）", "dist": 2.82}, {"id": 9, "name": "Bem Bera network company", "lat": 43.0568282, "lng": 141.3480237, "cat": "curry", "zone": "狸小路 7 丁目", "day": "D3・D5", "note": "1994 年老字號個性派湯咖哩，香料層次平衡", "dist": 1.65}, {"id": 10, "name": "Oguma Shoten（小熊商店）", "lat": 43.058311, "lng": 141.358181, "cat": "seafood", "zone": "二條市場", "day": "D5", "note": "二條市場內小巧高人氣海鮮丼", "dist": 2.46}, {"id": 11, "name": "SEIS（酒と銀シャリ せいす）", "lat": 43.0568221, "lng": 141.3486081, "cat": "meal", "zone": "狸小路 6 丁目", "day": "D3・D5", "note": "時髦居酒屋，主打羽釜現煮白飯、海鮮下酒菜與日本酒", "dist": 1.7}, {"id": 12, "name": "神宮茶屋", "lat": 43.0552173, "lng": 141.3093975, "cat": "cafe", "zone": "圓山公園", "day": "D6", "note": "北海道神宮境內茶屋，參拜完必吃熱呼呼現烤福レ餅", "dist": 1.56}, {"id": 13, "name": "Saera 咖啡與三明治店（さえら）", "lat": 43.0602379, "lng": 141.3543745, "cat": "cafe", "zone": "大通", "day": "D5", "note": "大通地下 B3 排隊名店，帝王蟹＋水果三明治最受歡迎", "dist": 2.16}, {"id": 14, "name": "烤羊肉 羊八 札幌本店", "lat": 43.0532042, "lng": 141.3503816, "cat": "meal", "zone": "薄野", "day": "D2", "note": "12/18 20:00 已預約！全程專人桌邊代烤成吉思汗烤肉", "dist": 1.94}, {"id": 15, "name": "札幌沾麵 風來堂", "lat": 43.043357, "lng": 141.370535, "cat": "meal", "zone": "豐平・較偏東", "day": "彈性", "note": "濃厚味噌沾麵名店，位在學園前站附近（離其他點較遠）", "dist": 3.88}, {"id": 16, "name": "CURRY YA! CONG", "lat": 43.0382007, "lng": 141.3524966, "cat": "curry", "zone": "中島公園南", "day": "D3", "note": "中島公園南側質感湯咖哩，搭南北線到幌平橋站", "dist": 3.05}, {"id": 17, "name": "Sports Depo（北9條東）", "lat": 43.0732987, "lng": 141.3596253, "cat": "util", "zone": "札幌站北側", "day": "D1・D5", "note": "大型運動與滑雪裝備賣場，臨時補護具或雪鏡很方便", "dist": 3.03}, {"id": 18, "name": "Workman Plus 札幌八軒店", "lat": 43.0840067, "lng": 141.3241184, "cat": "util", "zone": "西區八軒", "day": "D1・D5", "note": "高 CP 值防寒防水機能服飾", "dist": 2.8}, {"id": 19, "name": "Lumière et ombre", "lat": 43.0396121, "lng": 141.3264601, "cat": "cafe", "zone": "圓山南側", "day": "D5・D6", "note": "大人系法式巧克力與蛋糕專賣，近市電西線 14 條", "dist": 2.15}, {"id": 20, "name": "MORGANITE（住宿）", "lat": 43.05896, "lng": 141.3278846, "cat": "util", "zone": "西18丁目", "day": "全程", "note": "本次住宿基地！北 1 條西 19 丁目 2-2，東西線西 18 丁目站步行 4 分鐘", "dist": 0.0}, {"id": 21, "name": "Senshuan（千秋庵 札幌本店）", "lat": 43.0592894, "lng": 141.3530307, "cat": "cafe", "zone": "大通", "day": "D5（必訪）", "note": "必訪！招牌「巴里銅鑼」（歐姆蕾麵皮＋求肥＋鮮奶油紅豆），10:00–18:00 附內用區", "dist": 2.04}, {"id": 22, "name": "GELATERIA La Giostra", "lat": 43.0563848, "lng": 141.3468089, "cat": "cafe", "zone": "狸小路 7 丁目", "day": "D3・D5", "note": "正統義式手工冰淇淋，吃飽後在暖氣房裡吃最過癮", "dist": 1.56}, {"id": 23, "name": "Sushi Shota（鮨 しょう太）", "lat": 43.0625663, "lng": 141.3521734, "cat": "seafood", "zone": "時計台旁", "day": "D5", "note": "高評價握壽司，位在敷島廣場大樓 B1", "dist": 2.01}, {"id": 24, "name": "Majisand", "lat": 43.0578147, "lng": 141.3565852, "cat": "cafe", "zone": "狸小路 1 丁目", "day": "D5", "note": "人氣鮮奶油水果三明治，逛狸小路順手買", "dist": 2.34}, {"id": 25, "name": "Sandria（サンドリア 本店）", "lat": 43.0494283, "lng": 141.3457879, "cat": "cafe", "zone": "中島公園西", "day": "D2・D3", "note": "24 小時手工三明治（JR 札幌站也有販賣機，滑雪早出門超順手）", "dist": 1.8}, {"id": 26, "name": "Medicineman（メディスンマン）", "lat": 43.0443693, "lng": 141.3435483, "cat": "curry", "zone": "中島公園西", "day": "D3", "note": "在地高分湯咖哩名店，湯頭溫潤有層次", "dist": 2.06}, {"id": 27, "name": "札幌工廠（Sapporo Factory）", "lat": 43.0654276, "lng": 141.3624495, "cat": "sight", "zone": "大通東側", "day": "D5", "note": "紅磚商場，12 月中庭有巨型室內聖誕樹＋Montbell 戶外店", "dist": 2.9}, {"id": 28, "name": "Kaisendon Umedo（海鮮丼 UME堂）", "lat": 43.070469, "lng": 141.3202139, "cat": "seafood", "zone": "場外市場", "day": "D5", "note": "場外市場內海鮮丼專賣，與根室杉山水產緊鄰", "dist": 1.42}, {"id": 29, "name": "十勝豚丼 いっぴん 札幌車站店", "lat": 43.0680504, "lng": 141.3514556, "cat": "meal", "zone": "JR 札幌站", "day": "D5・D6", "note": "Stellar Place 6F 炭烤十勝豚丼，搭車前後吃最方便", "dist": 2.17}, {"id": 30, "name": "迴轉壽司 Toriton 圓山店", "lat": 43.0624065, "lng": 141.3204304, "cat": "seafood", "zone": "圓山・西18丁目", "day": "D1・D5", "note": "離住宿走路只要 9 分鐘！北海道必吃迴轉壽司，建議提早抽號", "dist": 0.72}, {"id": 31, "name": "Norseman 大丸札幌店", "lat": 43.067697, "lng": 141.349506, "cat": "cafe", "zone": "JR 札幌站", "day": "D6", "note": "大丸 B1 必搶伴手禮「生ノースマン」，最後一天去機場前買最保鮮", "dist": 2.01}, {"id": 32, "name": "SHO-RIN 薄野本店", "lat": 43.0548876, "lng": 141.3541422, "cat": "curry", "zone": "薄野", "day": "D2・D3", "note": "薄野人氣湯咖哩，開到較晚，滑雪或羊八後宵夜首選", "dist": 2.18}, {"id": 33, "name": "poool - Espresso&Work", "lat": 43.0642918, "lng": 141.3524835, "cat": "cafe", "zone": "札幌站・大通間", "day": "D5", "note": "質感精品義式咖啡店，逛街中途歇腳好地方", "dist": 2.08}, {"id": 34, "name": "Dekitateya 時計台店（できたて屋）", "lat": 43.0632705, "lng": 141.3533782, "cat": "seafood", "zone": "時計台旁", "day": "D5", "note": "根室花丸旗下炭烤一夜干定食，時計台大樓 B1", "dist": 2.13}, {"id": 35, "name": "圓山公園車站", "lat": 43.0555951, "lng": 141.3182692, "cat": "sight", "zone": "圓山公園", "day": "D6", "note": "東西線地鐵站，由西 18 丁目搭 1 站即達，直結 Maruyama Class 商場", "dist": 0.87}, {"id": 36, "name": "北海道札幌中央市場・場外市場", "lat": 43.0707242, "lng": 141.3207709, "cat": "seafood", "zone": "場外市場", "day": "D5", "note": "距住宿僅 1.4 公里，早場吃海鮮丼與買乾貨", "dist": 1.43}, {"id": 37, "name": "二條市場", "lat": 43.0582956, "lng": 141.358407, "cat": "seafood", "zone": "二條市場", "day": "D5", "note": "市中心海鮮市場，緊鄰狸小路 1 丁目，逛街順路度最高", "dist": 2.48}];
+
+const CAT_META = {
+  curry:   { label: '湯咖哩',   color: 'var(--g-curry)' },
+  seafood: { label: '海鮮壽司', color: 'var(--g-ski)' },
+  meal:    { label: '烤肉正餐', color: 'var(--g-torii)' },
+  cafe:    { label: '甜點咖啡', color: 'var(--g-violet)' },
+  sight:   { label: '神社景點', color: 'var(--g-otaru)' },
+  util:    { label: '住宿裝備', color: 'var(--g-muted)' }
+};
+
+let planMode = 'A';
+let activeSection = 'plan';
+let activeDay = 'ALL';
+let activeMapTab = 'region';
+let activeMapDay = 'ALL';
+let activeCat = 'ALL';
+let selectedPlaceId = 20;
+
+function mapUrl(q) {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+}
+
+function buildDays(plan) {
+  const teineFull = {
+    shortLabel: '手稻全日',
+    pillClass: 'ski',
+    pillText: '滑雪 Day 2・可依天氣對調',
+    summary: '札幌手稻完整滑雪日 ＋ 狸小路與中島公園湯咖哩',
+    tip: '沒有晚間訂位壓力，可從早滑滿到收場；晚上攻略狸小路湯咖哩或串燒，或逛開到 22:00 的 moyuk SAPPORO。',
+    steps: [
+      {
+        time: '08:00 – 16:00',
+        title: '札幌手稻滑雪場（完整滑雪日）',
+        body: '從札幌站搭 JR 函館本線至「手稻站」（約 16 分），南口轉 JR 路線巴士上山（16–25 分）；或預約市區直達滑雪巴士。完整滑滿 Olympia 與 Highland 兩區。',
+        picks: [{ label: '札幌手稻滑雪場', q: 'サッポロテイネ' }]
+      },
+      {
+        time: '16:30 – 18:00',
+        title: '回 MORGANITE 沖洗換裝（缺裝備可順繞賣場）',
+        body: '回住宿休息，若第一天發現缺防寒衣物或護具可順路去 Sports Depo / Workman Plus，或家附近圓山 Class 補日常用品。',
+        picks: [{ id: 17 }, { id: 18 }, { label: 'MARUYAMA CLASS', q: 'MARUYAMA CLASS 札幌' }]
+      },
+      {
+        time: '18:30 – 21:30',
+        title: '晚餐：攻略狸小路・中島公園湯咖哩或居酒屋',
+        body: '這區聚集了你清單多數湯咖哩與串燒名店，吃完還能去開到 22:00 的 <strong>moyuk SAPPORO（LOFT／AOAO 水族館）</strong>逛逛。',
+        picks: [{ id: 9 }, { id: 26 }, { id: 16 }, { id: 1 }, { id: 11 }, { id: 22 }]
+      }
+    ]
+  };
+
+  const asariOtaru = {
+    shortLabel: '朝里川小樽',
+    pillClass: 'otaru',
+    pillText: '滑雪 Day 3・挑晴天去最美',
+    summary: '朝里川溫泉滑雪場 ＋ 下午小樽船見坂、堺町通與運河夜景',
+    tip: '若 12/22 想用黑貓把雪板寄去新千歲機場，最晚今晚回札幌 20:00 前拿到大通營業所寄出！',
+    steps: [
+      {
+        time: '07:45 – 09:00',
+        cls: 'is-otaru',
+        title: '札幌 → JR 小樽築港／小樽 → 朝里川溫泉滑雪場',
+        body: '札幌站搭 JR 函館本線約 32 分到「小樽築港站」或「小樽站」，轉北海道中央巴士<strong>【13 號 朝里川溫泉線】</strong>到「溫泉南／朝里川溫泉」下車，步行上坡 5–10 分。<strong>務必先拍好回程巴士時刻表（約 1 小時 1 班）。</strong>',
+        picks: [{ label: '朝里川溫泉滑雪場', q: '朝里川温泉スキー場' }]
+      },
+      {
+        time: '09:15 – 13:30',
+        cls: 'is-otaru',
+        title: '朝里川溫泉滑雪場（半日海景滑雪）',
+        body: '放晴時滑下來就能遠眺日本海。建議雪具現場租借直接歸還，下午逛小樽更輕鬆；若自備雪板，下山可在 JR 小樽站寄放。'
+      },
+      {
+        time: '14:00 – 14:40',
+        cls: 'is-otaru',
+        title: '搭 13 號巴士直接進小樽市區',
+        body: '同一班 13 號巴士約 30 分直達小樽運河與小樽站，不走回頭路。'
+      },
+      {
+        time: '15:00 – 20:00',
+        cls: 'is-otaru',
+        title: '船見坂拍照 → 先逛堺町通 → 16:00 點燈後小樽運河夜景 → 晚餐',
+        body: '12 月約 <strong>16:00 天黑</strong>。先在 JR 小樽站旁拍「船見坂」海景斜坡，趁 17:30 打烊前逛堺町通（LeTAO、北一硝子、音樂盒堂），點燈後散步拍小樽運河並吃晚餐。',
+        picks: [
+          { label: '小樽船見坂', q: '小樽 船見坂' },
+          { label: '小樽堺町通商店街', q: '小樽堺町通り商店街' },
+          { label: '小樽運河', q: '小樽運河' }
+        ]
+      },
+      {
+        time: '20:15 – 21:15',
+        cls: 'is-otaru',
+        title: '搭 JR 快速回札幌 → 返回 MORGANITE',
+        body: 'JR 快速約 35 分回札幌站。<strong>提醒：</strong>如果要把雪板從黑貓寄去新千歲機場（需提前 2 天），可改在 12/20 早上出發前先拿去大通營業所寄，或 12/22 直接放札幌站人工寄放處。'
+      }
+    ]
+  };
+
+  return [
+    {
+      key: 'D1', date: '12/17', weekday: '週四', shortLabel: '抵達入住',
+      pillClass: '', pillText: '去程 17:15 抵新千歲',
+      summary: '抵達新千歲 → 入住 MORGANITE → 散步吃圓山名店',
+      tip: '剛下飛機不用跑遠，住宿旁走路 7–10 分鐘就有圓山教授、Toriton 圓山店，以及開到 23:00 的圓山 Class 超市。',
+      steps: [
+        {
+          time: '17:15 – 19:30',
+          title: '新千歲機場 → JR 快速 Airport → 入住 MORGANITE',
+          body: '搭 JR 快速 Airport 到札幌站（約 38–40 分），拖行李與雪板建議直接從札幌站搭計程車到 MORGANITE（約 10 分）。',
+          picks: [{ id: 20 }]
+        },
+        {
+          time: '19:45 – 21:30',
+          title: '晚餐：住宿旁步行名店 ＋ 圓山 Class 補貨',
+          body: '<strong>圓山教授</strong>營業到 22:00（走路 7 分），<strong>Toriton 圓山店</strong>走路 9 分。吃完若要買水或隔天早餐，<strong>MARUYAMA CLASS B1 超市開到 23:00</strong>。',
+          picks: [{ id: 2 }, { id: 30 }, { label: 'MARUYAMA CLASS（超市至23:00）', q: 'MARUYAMA CLASS 札幌' }]
+        }
+      ]
+    },
+    {
+      key: 'D2', date: '12/18', weekday: '週五', shortLabel: '手稻＋羊八',
+      pillClass: 'ski', pillText: '滑雪 Day 1・晚間已預約',
+      summary: '札幌手稻滑雪 Day 1 ＋ 20:00 羊八成吉思汗烤肉',
+      tip: '務必 16:30 前收操下山，回住宿洗完澡再搭計程車去薄野，時間最從容。',
+      steps: [
+        {
+          time: '07:45 – 16:00',
+          title: '出發往札幌手稻滑雪場（早起可順買 Sandria）',
+          body: '在札幌站轉車時，順手在車站販賣機買清單裡的 <strong>Sandria 手工三明治</strong>當雪場補給。手稻離札幌最近，回程最好抓時間。',
+          picks: [{ label: '札幌手稻滑雪場', q: 'サッポロテイネ' }, { id: 25 }]
+        },
+        {
+          time: '16:30 – 19:20',
+          title: '下山回 MORGANITE 沖洗換裝',
+          body: '19:25 出門搭計程車約 10 分鐘直達羊八（或東西線→大通轉南北線至薄野站步行 6–7 分）。'
+        },
+        {
+          time: '20:00 – 21:45',
+          cls: 'is-booked',
+          flag: '已預約',
+          title: '晚餐：烤羊肉 羊八 札幌本店',
+          body: '全程專人桌邊代烤成吉思汗烤肉。飯後若想吃宵夜湯咖哩，清單裡的兩家薄野名店都在步行 5 分鐘圈內。',
+          picks: [{ id: 14 }, { id: 32 }, { id: 4 }]
+        }
+      ]
+    },
+    Object.assign({ key: 'D3', date: '12/19', weekday: '週六' }, plan === 'A' ? teineFull : asariOtaru),
+    Object.assign({ key: 'D4', date: '12/20', weekday: '週日' }, plan === 'A' ? asariOtaru : teineFull),
+    {
+      key: 'D5', date: '12/21', weekday: '週一', shortLabel: '千秋庵・逛街',
+      pillClass: '', pillText: '市區美食採買・必訪千秋庵',
+      summary: '場外市場 → 紅磚廳舍 → 必訪千秋庵（巴里銅鑼）→ 大通＆狸小路逛街',
+      tip: '注意千秋庵本店 18:00 關門、三越／丸井今井 19:00–19:30 關門，下午先跑這幾家再逛狸小路與 moyuk！',
+      steps: [
+        {
+          time: '08:00 – 09:30',
+          title: '早場選項：場外市場海鮮丼早餐（或直接從大通開始）',
+          body: '場外市場離 MORGANITE 僅 1.4 公里（計程車 5 分），早起直接攻下 UME 堂海鮮丼；想睡飽可跳過，10:00 直接搭東西線去大通。',
+          picks: [{ id: 36 }, { id: 5 }, { id: 28 }]
+        },
+        {
+          time: '10:30 – 12:30',
+          title: '北海道廳舊本廳舍（2025 新開館）＋ 午餐名店',
+          body: '拍剛整修重開的<strong>紅磚廳舍</strong>、逛 1F 白色戀人限定店；中午步行 5 分鐘到時計台或二條市場吃一夜干、壽司或湯咖哩。',
+          picks: [{ label: '北海道廳舊本廳舍', q: '北海道庁旧本庁舎' }, { id: 34 }, { id: 23 }, { id: 37 }, { id: 10 }]
+        },
+        {
+          time: '13:30 – 16:30',
+          cls: 'is-booked',
+          flag: '必訪',
+          title: 'SENSHUAN 千秋庵 本店（巴里銅鑼）→ 大通百貨＆狸小路',
+          body: '<strong>務必 18:00 前去千秋庵本店</strong>吃歐姆蕾麻糬銅鑼燒「巴里銅鑼」（內有座位）！接著順路把大通／狸小路百貨（丸井今井、三越、PARCO）與清單甜點買齊；有雪板或重物可寄放在<strong>雅瑪多運輸札幌大通營業所（08:00–20:00）</strong>。',
+          picks: [{ id: 21 }, { id: 3 }, { id: 7 }, { id: 13 }, { id: 24 }, { id: 33 }]
+        },
+        {
+          time: '17:00 – 21:00',
+          title: '大通白色燈樹節＆聖誕市集 → 札幌工廠／藻岩山夜景 → 晚餐',
+          body: '16:30 點燈後拍大通聖誕市集與札幌電視塔；若想看超美夜景可順遊札幌工廠巨型聖誕樹或搭市電上<strong>藻岩山</strong>。晚餐挑鳥辰、SEIS 或還沒吃到的湯咖哩。',
+          picks: [{ id: 27 }, { label: '藻岩山纜車', q: '藻岩山ロープウェイ' }, { id: 1 }, { id: 11 }, { id: 9 }]
+        }
+      ]
+    },
+    {
+      key: 'D6', date: '12/22', weekday: '週二', shortLabel: '諏訪神社→飛',
+      pillClass: 'shrine', pillText: '18:15 新千歲起飛',
+      summary: '最後一天：首選札幌諏訪神社（＋北海道大學）→ 札幌農學校伴手禮 → 18:15 返台',
+      tip: '白天有整整 5.5 小時！退房把行李與板子直接存札幌站人工寄放處，往北去諏訪神社＆北大，回來領行李直接搭 JR 去機場最順。',
+      steps: [
+        {
+          time: '08:45 – 09:15',
+          title: '退房寄放雪板與行李（推薦直接放 JR 札幌站）',
+          body: '從 MORGANITE 搭計程車 10 分鐘到 <strong>JR 札幌站人工「手荷物一時預り所」</strong>寄放板子與大行李（若已提前寄到機場或想放黑貓大通營業所也行，但放札幌站下午去機場最省時間）。',
+          picks: [{ label: 'JR 札幌站人工寄放處', q: 'JR札幌駅 手荷物一時預り所' }, { id: 3 }]
+        },
+        {
+          time: '09:30 – 11:30',
+          cls: 'is-booked',
+          flag: '首選神社',
+          title: '札幌諏訪神社（花手水＆御守）＋ 北海道大學冬雪散步',
+          body: '<strong>社務所 09:00–17:00 開放</strong>（長尾山雀御守、透明／剪紙御朱印超好買）。參拜完順路散步到旁邊的<strong>北海道大學校園</strong>拍雪白銀杏並木。<em>（若時間充裕也想加訪次選「北海道神宮」，可在 08:30 先從西 18 丁目搭 1 站去神宮，再轉札幌站去諏訪神社！）</em>',
+          picks: [{ id: 8 }, { label: '北海道大學銀杏並木', q: '北海道大學 銀杏並木' }, { id: 6 }, { id: 12 }]
+        },
+        {
+          time: '12:00 – 13:15',
+          title: '午餐：JR 札幌站十勝豚丼 或 最後一頓湯咖哩',
+          body: '回札幌站周邊吃午餐，清單裡的十勝豚丼就在 Stellar Place 6F；想再喝一碗湯咖哩可去大通／薄野。',
+          picks: [{ id: 29 }, { id: 2 }, { id: 4 }]
+        },
+        {
+          time: '13:15 – 14:40',
+          title: '伴手禮大採購：札幌農學校 ＆ 大丸 B1 生ノースマン',
+          body: '在 <strong>Stellar Place 1F「北海道四季 Marche」</strong>或<strong>大丸札幌 B1</strong> 買齊「<strong>札幌農學校</strong>」牛奶餅乾／乳酪蛋糕與千秋庵「<strong>Norseman 生ノースマン</strong>」，出發前買最保鮮！',
+          picks: [{ label: '札幌農學校（札幌站／大丸）', q: '札幌農學校 札幌駅' }, { id: 31 }]
+        },
+        {
+          time: '15:00 – 18:15',
+          title: '領行李搭 JR 快速 Airport（38 分）→ 15:40 抵新千歲 → 18:15 起飛',
+          body: '提早 2.5 小時抵達機場應對冬季積雪延誤。新千歲國內線航廈還有<strong>札幌農學校工廠店（現烤蘋果派／起司蛋糕）</strong>、拉麵道場與白色戀人可以最後衝刺！',
+          picks: [{ label: '新千歲機場 札幌農學校工廠店', q: '札幌農学校 新千歳空港ファクトリー店' }]
+        }
+      ]
+    }
+  ];
+}
+
+function renderDayStrip() {
+  const days = buildDays(planMode);
+  const strip = document.getElementById('dayStrip');
+  const allBtn = `
+    <button type="button" class="day-chip ${activeDay === 'ALL' ? 'active' : ''}" onclick="selectDay('ALL')">
+      <span class="day-chip-date">全部</span>
+      <span class="day-chip-label">6 天總覽</span>
+    </button>
+  `;
+  const dayBtns = days.map(d => {
+    const cls = [
+      'day-chip',
+      d.pillClass === 'otaru' ? 'is-otaru' : '',
+      d.pillClass === 'shrine' ? 'is-shrine' : '',
+      activeDay === d.key ? 'active' : ''
+    ].filter(Boolean).join(' ');
+    return `
+      <button type="button" class="${cls}" onclick="selectDay('${d.key}')">
+        <span class="day-chip-date">${d.date}</span>
+        <span class="day-chip-label">${d.shortLabel}</span>
+      </button>
+    `;
+  }).join('');
+  strip.innerHTML = allBtn + dayBtns;
+}
+
+function renderItinerary() {
+  const days = buildDays(planMode);
+  const shown = activeDay === 'ALL' ? days : days.filter(d => d.key === activeDay);
+  const root = document.getElementById('secPlan');
+  root.innerHTML = shown.map(d => {
+    const stepsHtml = d.steps.map(s => {
+      const picksHtml = s.picks ? `<div class="place-links">` + s.picks.map(pk => {
+        if (pk.id) {
+          const p = PLACES.find(x => x.id === pk.id);
+          const col = p.id === 20 ? 'var(--g-torii)' : (CAT_META[p.cat]?.color || 'var(--g-muted)');
+          const short = p.name.split('（')[0];
+          return `<a class="place-btn" href="${mapUrl(p.name)}" target="_blank" rel="noopener"><span class="place-btn-dot" style="background:${col}"></span>${short}<span class="place-btn-dist">${p.dist > 0 ? p.dist.toFixed(1) + 'km' : '住宿'}</span></a>`;
+        }
+        return `<a class="place-btn" href="${mapUrl(pk.q || pk.label)}" target="_blank" rel="noopener"><span class="place-btn-dot" style="background:var(--g-ski)"></span>${pk.label}</a>`;
+      }).join('') + `</div>` : '';
+
+      return `
+        <div class="step ${s.cls || ''}">
+          <div class="step-top">
+            <span class="step-time">${s.time}</span>
+            ${s.flag ? `<span class="step-flag">${s.flag}</span>` : ''}
+          </div>
+          <h3 class="step-title">${s.title}</h3>
+          <p class="step-body">${s.body}</p>
+          ${picksHtml}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <article class="day-block">
+        <div class="day-head">
+          <div class="day-head-row">
+            <div class="day-date-big">${d.date} <span class="day-weekday">${d.weekday}</span></div>
+            <span class="day-pill ${d.pillClass}">${d.pillText}</span>
+          </div>
+          <h2 class="day-summary">${d.summary}</h2>
+          <p class="day-tip">${d.tip}</p>
+        </div>
+        <div class="steps">${stepsHtml}</div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderCityMap() {
+  const svg = document.getElementById('citySvg');
+  const minLng = 141.302, maxLng = 141.375;
+  const minLat = 43.034,  maxLat = 43.088;
+  const W = 700, H = 480, px = 34, py = 28;
+  const X = lng => px + (lng - minLng) / (maxLng - minLng) * (W - 2*px);
+  const Y = lat => H - py - (lat - minLat) / (maxLat - minLat) * (H - 2*py);
+
+  const tozai = [[43.0556,141.3183],[43.0575,141.3306],[43.0588,141.3418],[43.0604,141.3534],[43.0615,141.3635]]
+    .map(([a,b]) => `${X(b).toFixed(1)},${Y(a).toFixed(1)}`).join(' ');
+  const namboku = [[43.0750,141.3505],[43.0686,141.3508],[43.0604,141.3534],[43.0555,141.3535],[43.0472,141.3547],[43.0385,141.3548]]
+    .map(([a,b]) => `${X(b).toFixed(1)},${Y(a).toFixed(1)}`).join(' ');
+
+  const routes = {
+    D1: [20, 2, 30],
+    D2: [20, 14, 32, 4],
+    D3: [20, 9, 1, 22, 26],
+    D5: [20, 36, 34, 21, 3, 7, 37, 27],
+    D6: [20, 6, 29, 8, 31]
+  };
+
+  let routeSvg = '';
+  if (routes[activeMapDay]) {
+    const pts = routes[activeMapDay].map(id => {
+      const p = PLACES.find(x => x.id === id);
+      return `${X(p.lng).toFixed(1)},${Y(p.lat).toFixed(1)}`;
+    }).join(' ');
+    routeSvg = `<polyline points="${pts}" fill="none" stroke="var(--g-ski)" stroke-width="2.6" stroke-dasharray="6 4" opacity="0.8"/>`;
+  }
+
+  const matchDay = p => activeMapDay === 'ALL' || p.id === 20 || p.day.includes(activeMapDay);
+  const keyLabels = new Set([20, 8, 6, 14, 21, 3, 2, 30, 36, 9, 29, 27, 15, 18, 19]);
+
+  let dots = '';
+  PLACES.forEach(p => {
+    const x = X(p.lng), y = Y(p.lat);
+    const active = matchDay(p);
+    const isHome = p.id === 20;
+    const isSel = p.id === selectedPlaceId;
+    const col = (isHome || p.id === 8 || p.id === 21) ? 'var(--g-torii)' : (CAT_META[p.cat]?.color || 'var(--g-muted)');
+    const r = isHome ? 9.5 : (isSel ? 8.5 : ((p.id === 8 || p.id === 21) ? 7.5 : (active ? 6.2 : 4.5)));
+
+    if (isSel) {
+      dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r + 6}" fill="none" stroke="${col}" stroke-width="2.2" opacity="0.55"/>`;
+    }
+    dots += `<g style="cursor:pointer" opacity="${active ? 1 : 0.2}" onclick="selectPlace(${p.id})">`;
+    dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="transparent"/>`;
+    dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${col}" stroke="var(--g-surface)" stroke-width="2"/>`;
+    if (isHome) {
+      dots += `<text x="${x.toFixed(1)}" y="${(y - 13).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--g-torii)" paint-order="stroke" stroke="var(--g-bg)" stroke-width="3.5">MORGANITE 住宿</text>`;
+    } else if (active && (keyLabels.has(p.id) || isSel || activeMapDay !== 'ALL')) {
+      const short = p.id === 8 ? '諏訪神社★' : (p.id === 21 ? '千秋庵★' : p.name.split('（')[0].replace('北海道札幌中央市場・','').replace('札幌沾麵 ','').replace('烤羊肉 ','').replace('迴轉壽司 ','').replace('雅瑪多運輸 ','黑貓').replace('Workman Plus ','Workman ').slice(0, 11));
+      const dy = (p.id === 14 || p.id === 2 || p.id === 3) ? 16 : -11;
+      dots += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${(isSel || p.id === 8 || p.id === 21) ? '800' : '600'}" fill="var(--g-ink)" paint-order="stroke" stroke="var(--g-bg)" stroke-width="3.5">${short}</text>`;
+    }
+    dots += `</g>`;
+  });
+
+  svg.innerHTML = `
+    <ellipse cx="${X(141.310).toFixed(1)}" cy="${Y(43.053).toFixed(1)}" rx="44" ry="36" fill="color-mix(in srgb, var(--g-otaru) 13%, transparent)"/>
+    <rect x="${X(141.337).toFixed(1)}" y="${(Y(43.060) - 5).toFixed(1)}" width="${(X(141.356) - X(141.337)).toFixed(1)}" height="10" rx="5" fill="color-mix(in srgb, var(--g-otaru) 18%, transparent)"/>
+    <polyline points="${tozai}" fill="none" stroke="var(--g-curry)" stroke-width="3.2" opacity="0.4" stroke-linecap="round"/>
+    <polyline points="${namboku}" fill="none" stroke="var(--g-otaru)" stroke-width="3.2" opacity="0.4" stroke-linecap="round"/>
+    <text x="${X(141.3635).toFixed(1)}" y="${(Y(43.0615) - 7).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--g-curry)">東西線</text>
+    <text x="${(X(141.3548) + 7).toFixed(1)}" y="${Y(43.0385).toFixed(1)}" font-size="10.5" font-weight="700" fill="var(--g-otaru)">南北線</text>
+    ${routeSvg}
+    ${dots}
+  `;
+}
+
+function selectPlace(id) {
+  selectedPlaceId = id;
+  const p = PLACES.find(x => x.id === id);
+  if (!p) return;
+  renderCityMap();
+  const meta = CAT_META[p.cat] || { label: p.cat, color: 'var(--g-muted)' };
+  document.getElementById('mapSheet').innerHTML = `
+    <div class="map-sheet-head">
+      <h3 class="map-sheet-name">${p.name}</h3>
+      <span class="dir-dist">${p.dist === 0 ? '住宿起點' : p.dist.toFixed(2) + ' km'}</span>
+    </div>
+    <p class="map-sheet-meta">${meta.label} / ${p.zone} / 建議 ${p.day}</p>
+    <p class="dir-note">${p.note}</p>
+    <a class="map-sheet-cta" href="${mapUrl(p.name)}" target="_blank" rel="noopener">在 Google Maps 開啟導航</a>
+  `;
+}
+
+function renderDirectory() {
+  const q = (document.getElementById('dirSearch').value || '').trim().toLowerCase();
+  const list = PLACES.filter(p => {
+    if (activeCat !== 'ALL' && p.cat !== activeCat) return false;
+    if (q && !(p.name + p.zone + p.note + p.day).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => a.dist - b.dist);
+
+  document.getElementById('dirCount').textContent = `顯示 ${list.length} / ${PLACES.length} 個地點（依距 MORGANITE 由近到遠）`;
+  document.getElementById('dirGrid').innerHTML = list.map(p => {
+    const meta = CAT_META[p.cat] || { label: p.cat, color: 'var(--g-muted)' };
+    const col = p.id === 20 ? 'var(--g-torii)' : meta.color;
+    return `
+      <article class="dir-card">
+        <div class="dir-card-top">
+          <h3 class="dir-card-name">${p.name}</h3>
+          <span class="dir-dist">${p.dist === 0 ? '住宿' : p.dist.toFixed(2) + ' km'}</span>
+        </div>
+        <div class="dir-meta">
+          <span class="dir-cat"><span class="place-btn-dot" style="background:${col}"></span>${meta.label}</span>
+          <span>${p.zone}</span>
+        </div>
+        <p class="dir-note">${p.note}</p>
+        <div class="dir-foot">
+          <span class="dir-day">建議安排：${p.day}</span>
+          <a class="dir-nav-btn" href="${mapUrl(p.name)}" target="_blank" rel="noopener">開 Google 地圖</a>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function setPlan(mode) {
+  planMode = mode;
+  document.getElementById('planA').classList.toggle('active', mode === 'A');
+  document.getElementById('planB').classList.toggle('active', mode === 'B');
+  document.getElementById('swapCopy').innerHTML = mode === 'A'
+    ? '<strong>天氣彈性調度：</strong>目前 12/18–19 連滑手稻，12/20 朝里川＋小樽'
+    : '<strong>天氣彈性調度：</strong>已切換為 12/19 先去朝里川＋小樽，12/20 回手稻';
+  document.getElementById('regTeine').textContent = mode === 'A' ? '12/18・12/19（距札幌最近）' : '12/18・12/20（距札幌最近）';
+  document.getElementById('regAsari').textContent = mode === 'A' ? '12/20 上午（巴士約 1 小時 1 班）' : '12/19 上午（巴士約 1 小時 1 班）';
+  document.getElementById('regOtaru').textContent = mode === 'A' ? '12/20 下午～晚' : '12/19 下午～晚';
+  renderDayStrip();
+  renderItinerary();
+}
+
+function setSection(sec) {
+  activeSection = sec;
+  document.getElementById('modePlan').classList.toggle('active', sec === 'plan');
+  document.getElementById('modeMap').classList.toggle('active', sec === 'map');
+  document.getElementById('modeGuide').classList.toggle('active', sec === 'guide');
+  document.getElementById('modeDir').classList.toggle('active', sec === 'dir');
+  document.getElementById('secPlan').classList.toggle('hidden', sec !== 'plan');
+  document.getElementById('secMap').classList.toggle('hidden', sec !== 'map');
+  document.getElementById('secGuide').classList.toggle('hidden', sec !== 'guide');
+  document.getElementById('secDir').classList.toggle('hidden', sec !== 'dir');
+  document.getElementById('dayStrip').classList.toggle('hidden', sec !== 'plan');
+  if (sec === 'map' && activeMapTab === 'city') {
+    renderCityMap();
+    selectPlace(selectedPlaceId);
+  }
+}
+
+function selectDay(dayKey) {
+  activeDay = dayKey;
+  renderDayStrip();
+  renderItinerary();
+}
+
+function setMapTab(tab) {
+  activeMapTab = tab;
+  document.getElementById('mBtnRegion').classList.toggle('active', tab === 'region');
+  document.getElementById('mBtnCity').classList.toggle('active', tab === 'city');
+  document.getElementById('mapRegionBox').classList.toggle('hidden', tab !== 'region');
+  document.getElementById('mapCityBox').classList.toggle('hidden', tab !== 'city');
+  if (tab === 'city') {
+    renderCityMap();
+    selectPlace(selectedPlaceId);
+  }
+}
+
+function setMapDay(day, btn) {
+  activeMapDay = day;
+  document.querySelectorAll('#mapDayPills .f-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderCityMap();
+}
+
+function setCat(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('#catPills .f-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderDirectory();
+}
+
+// Init
+try { if (window.self === window.top) document.documentElement.classList.add('is-standalone'); } catch (e) {}
+renderDayStrip();
+renderItinerary();
+renderCityMap();
+selectPlace(20);
+renderDirectory();
+</script>
+</body>
+</html>
