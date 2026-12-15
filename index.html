@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>北海道粉雪手冊｜12.17–12.22</title>
+<title>北海道聖誕粉雪手冊｜12.17–12.22</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -11,146 +11,321 @@
   *, *::before, *::after { box-sizing: border-box; }
 
   body {
-    --g-bg: var(--background, #F4F7FA);
-    --g-surface: var(--card, #FFFFFF);
-    --g-surface-soft: var(--muted, #EAF0F6);
-    --g-ink: var(--foreground, #102033);
-    --g-muted: var(--muted-foreground, #52657A);
-    --g-line: var(--border, #DCE5EF);
-    --g-ski: #0F52BA;
-    --g-otaru: #0B7A75;
-    --g-torii: #C9382B;
-    --g-curry: #C46A1A;
-    --g-violet: #6246B8;
-    --g-hero-fg: #F7FAFC;
-    --g-hero-muted: #A9C1DC;
-    --g-radius: var(--radius, 14px);
-    --g-font-display: 'Outfit', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-    --g-font-body: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-
     margin: 0;
     padding: 0;
-    background: var(--g-bg);
-    color: var(--g-ink);
-    font-family: var(--g-font-body);
+    background: var(--background, #0A1526);
+    color: var(--foreground, #F2F6FC);
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  @media (prefers-color-scheme: dark) {
-    body {
-      --g-bg: var(--background, #0C131D);
-      --g-surface: var(--card, #131E2E);
-      --g-surface-soft: var(--muted, #1A283C);
-      --g-ink: var(--foreground, #EDF2F8);
-      --g-muted: var(--muted-foreground, #95A7BC);
-      --g-line: var(--border, #23344A);
-      --g-ski: #5B9BFF;
-      --g-otaru: #2EC4B6;
-      --g-torii: #F06458;
-      --g-curry: #F2A65A;
-      --g-violet: #A78BFA;
-    }
+  /* Scoped Winter Theme Palette: Cozy Hokkaido Christmas Night (Default) */
+  .winter-app {
+    --w-bg: #0A1526;
+    --w-bg-glow: radial-gradient(circle at 50% 0%, rgba(72, 132, 204, 0.24) 0%, rgba(10, 21, 38, 0) 58%);
+    --w-surface: #122238;
+    --w-surface-2: #182D49;
+    --w-ink: #F2F7FD;
+    --w-muted: #9CB4CF;
+    --w-line: rgba(182, 214, 248, 0.16);
+    --w-gold: #F8C555;
+    --w-ski: #68B0FF;
+    --w-otaru: #43D9C4;
+    --w-berry: #F26B6B;
+    --w-ginger: #F3A259;
+    --w-violet: #B69CFF;
+    --w-shadow: 0 10px 30px rgba(3, 10, 20, 0.34);
+    --w-nav-bg: rgba(10, 21, 38, 0.86);
+    --w-flake-color: rgba(255, 255, 255, 0.85);
+    --w-font-display: 'Outfit', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    position: relative;
+    background: var(--w-bg);
+    background-image: var(--w-bg-glow);
+    color: var(--w-ink);
+    border-radius: var(--radius, 16px);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
-  a { color: var(--g-ski); text-decoration: none; }
+  /* Scoped Winter Theme Palette: Bright Powder Snow Day */
+  .winter-app.theme-day {
+    --w-bg: #EAF3FC;
+    --w-bg-glow: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.92) 0%, rgba(214, 234, 252, 0.25) 60%);
+    --w-surface: #FFFFFF;
+    --w-surface-2: #F0F6FC;
+    --w-ink: #132840;
+    --w-muted: #4D6885;
+    --w-line: rgba(26, 72, 122, 0.13);
+    --w-gold: #C27B12;
+    --w-ski: #1764C4;
+    --w-otaru: #0D8276;
+    --w-berry: #C93B3B;
+    --w-ginger: #BD651C;
+    --w-violet: #6B4BC7;
+    --w-shadow: 0 8px 24px rgba(19, 55, 96, 0.08);
+    --w-nav-bg: rgba(234, 243, 252, 0.88);
+    --w-flake-color: rgba(255, 255, 255, 0.96);
+  }
+
+  a { color: var(--w-ski); text-decoration: none; }
   a:focus-visible, button:focus-visible, input:focus-visible {
-    outline: 2px solid var(--g-ski);
+    outline: 2px solid var(--w-gold);
     outline-offset: 2px;
   }
 
-  .app {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  /* HERO */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(155deg, #0B1B31 0%, #15345B 58%, #1C4B78 100%);
-    color: var(--g-hero-fg);
-    border-radius: var(--g-radius);
-    padding: 22px 20px 18px;
-  }
-  .hero-contours {
+  /* Gentle ambient snowfall layer */
+  .snow-layer {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.16;
     pointer-events: none;
+    overflow: hidden;
+    z-index: 30;
   }
-  .hero-inner {
+  .winter-app.no-snow .snow-layer,
+  .winter-app.no-snow .snow-dot { display: none; }
+
+  .page-flake {
+    position: absolute;
+    top: -12px;
+    border-radius: 50%;
+    background: var(--w-flake-color);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+    opacity: var(--f-op, 0.5);
+    animation-name: pageSnowFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  @keyframes pageSnowFall {
+    0%   { transform: translate3d(0, -10px, 0); opacity: 0; }
+    10%  { opacity: var(--f-op, 0.5); }
+    35%  { transform: translate3d(14px, 320px, 0); }
+    65%  { transform: translate3d(-12px, 680px, 0); }
+    90%  { opacity: var(--f-op, 0.5); }
+    100% { transform: translate3d(8px, 1050px, 0); opacity: 0; }
+  }
+
+  /* HERO VILLAGE CARD */
+  .hero {
     position: relative;
-    z-index: 1;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0D1E36;
+    box-shadow: var(--w-shadow);
+    border: 1px solid var(--w-line);
+  }
+  .winter-app.theme-day .hero {
+    background: #CFE6FA;
+  }
+
+  /* Top controls floating gently over sky */
+  .scene-controls {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    display: flex;
+    gap: 6px;
+  }
+  .ctrl-pill {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(11, 24, 44, 0.56);
+    color: #FFFFFF;
+    backdrop-filter: blur(8px);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .winter-app.theme-day .ctrl-pill {
+    background: rgba(255, 255, 255, 0.78);
+    color: #132840;
+    border-color: rgba(19, 40, 64, 0.16);
+  }
+
+  /* SVG Scene animations */
+  .scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .sky-night { transition: opacity 0.45s ease; opacity: 1; }
+  .sky-day   { transition: opacity 0.45s ease; opacity: 0; }
+  .winter-app.theme-day .sky-night { opacity: 0; }
+  .winter-app.theme-day .sky-day   { opacity: 1; }
+
+  .night-only { transition: opacity 0.45s ease; opacity: 1; }
+  .day-only   { transition: opacity 0.45s ease; opacity: 0; }
+  .winter-app.theme-day .night-only { opacity: 0; }
+  .winter-app.theme-day .day-only   { opacity: 1; }
+
+  /* Christmas tree gentle breeze sway */
+  .tree-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 96%;
+    animation: gentleSway 4.8s ease-in-out infinite;
+  }
+  @keyframes gentleSway {
+    0%, 100% { transform: rotate(-1.6deg); }
+    50%      { transform: rotate(1.8deg); }
+  }
+
+  /* Gingerbread man cheerful sway */
+  .ginger-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 95%;
+    animation: gingerBob 3.1s ease-in-out infinite;
+  }
+  @keyframes gingerBob {
+    0%, 100% { transform: rotate(-4deg) translateY(0px); }
+    50%      { transform: rotate(4.5deg) translateY(-2.5px); }
+  }
+
+  /* Fairy light garland gentle swing */
+  .garland-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: garlandSwing 4.2s ease-in-out infinite;
+  }
+  @keyframes garlandSwing {
+    0%, 100% { transform: rotate(-1.2deg); }
+    50%      { transform: rotate(1.2deg); }
+  }
+
+  /* Twinkling Christmas bulbs & stars */
+  .twinkle-1 { animation: twinkle 2.2s ease-in-out infinite; }
+  .twinkle-2 { animation: twinkle 2.8s ease-in-out infinite 0.7s; }
+  .twinkle-3 { animation: twinkle 1.9s ease-in-out infinite 1.3s; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.38; }
+  }
+
+  /* Warm window glow pulse */
+  .win-glow { animation: winPulse 3.6s ease-in-out infinite; }
+  @keyframes winPulse {
+    0%, 100% { opacity: 0.95; }
+    50%      { opacity: 0.74; }
+  }
+
+  /* Chimney smoke rising */
+  .smoke-1 { animation: smokeRise 5.2s ease-out infinite; }
+  .smoke-2 { animation: smokeRise 5.2s ease-out infinite 1.7s; }
+  .smoke-3 { animation: smokeRise 5.2s ease-out infinite 3.4s; }
+  @keyframes smokeRise {
+    0%   { transform: translate(0px, 0px) scale(0.7); opacity: 0; }
+    20%  { opacity: 0.55; }
+    100% { transform: translate(16px, -44px) scale(1.65); opacity: 0; }
+  }
+
+  /* Gondola / ski lift gentle gliding */
+  .lift-car {
+    animation: liftGlide 14s linear infinite;
+  }
+  @keyframes liftGlide {
+    0%   { transform: translate(0px, 0px); opacity: 0; }
+    8%   { opacity: 1; }
+    92%  { opacity: 1; }
+    100% { transform: translate(152px, -44px); opacity: 0; }
+  }
+
+  /* SVG falling snowflakes */
+  .snow-dot.sf-a { animation: svgFallA linear infinite; }
+  .snow-dot.sf-b { animation: svgFallB linear infinite; }
+  @keyframes svgFallA {
+    0%   { transform: translate(0px, 0px); }
+    33%  { transform: translate(12px, 110px); }
+    66%  { transform: translate(-10px, 220px); }
+    100% { transform: translate(8px, 330px); }
+  }
+  @keyframes svgFallB {
+    0%   { transform: translate(0px, 0px); }
+    33%  { transform: translate(-14px, 110px); }
+    66%  { transform: translate(11px, 220px); }
+    100% { transform: translate(-6px, 330px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tree-sway, .ginger-sway, .garland-sway, .twinkle-1, .twinkle-2, .twinkle-3,
+    .win-glow, .smoke-1, .smoke-2, .smoke-3, .lift-car, .snow-dot, .page-flake {
+      animation: none !important;
+    }
+  }
+
+  /* Hero info footer below the village illustration */
+  .hero-body {
+    padding: 16px 18px 18px;
+    background: var(--w-surface);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
-  .hero-top {
+  .hero-title-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
   }
   .hero-dates {
-    font-family: var(--g-font-display);
-    font-size: clamp(28px, 7vw, 40px);
+    font-family: var(--w-font-display);
+    font-size: clamp(26px, 6.5vw, 34px);
     font-weight: 800;
     line-height: 1.05;
-    letter-spacing: -0.02em;
     margin: 0;
+    color: var(--w-ink);
   }
-  .hero-title {
-    margin: 4px 0 0 0;
-    font-size: 16px;
-    font-weight: 500;
-    color: #DCE9F7;
+  .hero-sub {
+    margin: 3px 0 0 0;
+    font-size: 14.5px;
+    color: var(--w-muted);
   }
-  .hero-actions {
+  .hero-links {
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
+    flex-wrap: wrap;
   }
-  .hero-map-btn {
+  .chip-link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px 13px;
+    padding: 7px 12px;
+    min-height: 36px;
     border-radius: 999px;
     font-size: 13px;
-    font-weight: 600;
-    background: rgba(255, 255, 255, 0.14);
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    backdrop-filter: blur(6px);
-    min-height: 38px;
+    font-weight: 700;
+    background: var(--w-surface-2);
+    color: var(--w-ink);
+    border: 1px solid var(--w-line);
   }
-  .hero-map-btn:hover { background: rgba(255, 255, 255, 0.22); }
+  .chip-link:hover { border-color: var(--w-gold); color: var(--w-gold); }
 
   .ticket-strip {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-top: 12px;
+    border-top: 1px solid var(--w-line);
   }
   @media (max-width: 560px) {
     .ticket-strip { grid-template-columns: 1fr; gap: 8px; }
   }
-  .ticket-cell {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-  .ticket-label { font-size: 12px; color: var(--g-hero-muted); }
-  .ticket-val { font-family: var(--g-font-display); font-size: 15px; font-weight: 700; color: #FFFFFF; }
-  .ticket-sub { font-size: 12px; color: #C7D9EC; }
+  .ticket-cell { display: flex; flex-direction: column; gap: 1px; }
+  .ticket-label { font-size: 12px; color: var(--w-muted); }
+  .ticket-val { font-family: var(--w-font-display); font-size: 15.5px; font-weight: 700; color: var(--w-ink); }
+  .ticket-sub { font-size: 12.5px; color: var(--w-muted); }
 
   .swap-dock {
     display: flex;
@@ -158,19 +333,20 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    background: rgba(8, 20, 36, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--w-surface-2);
+    border: 1px solid var(--w-line);
     border-radius: 12px;
     padding: 10px 12px;
   }
-  .swap-copy { font-size: 13px; color: #E2EEF9; line-height: 1.45; }
-  .swap-copy strong { color: #FFFFFF; }
+  .swap-copy { font-size: 13px; color: var(--w-muted); line-height: 1.45; }
+  .swap-copy strong { color: var(--w-gold); }
   .swap-toggle {
     display: inline-flex;
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--w-bg);
     padding: 3px;
     border-radius: 10px;
     gap: 3px;
+    border: 1px solid var(--w-line);
   }
   @media (max-width: 560px) {
     .swap-toggle { width: 100%; }
@@ -179,26 +355,29 @@
   .swap-toggle button {
     border: none;
     background: transparent;
-    color: #D2E3F4;
+    color: var(--w-muted);
     padding: 8px 12px;
     border-radius: 8px;
-    font-family: var(--g-font-body);
+    font-family: inherit;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     min-height: 38px;
   }
-  .swap-toggle button.active { background: #FFFFFF; color: #0D1F38; }
+  .swap-toggle button.active {
+    background: var(--w-gold);
+    color: #161C24;
+  }
 
   /* STICKY NAV */
   .nav-bar {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: color-mix(in srgb, var(--g-bg) 92%, transparent);
-    backdrop-filter: blur(10px);
+    background: var(--w-nav-bg);
+    backdrop-filter: blur(12px);
     padding: 8px 0;
-    border-bottom: 1px solid var(--g-line);
+    border-bottom: 1px solid var(--w-line);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -209,10 +388,10 @@
     gap: 6px;
   }
   .mode-btn {
-    border: 1px solid var(--g-line);
-    background: var(--g-surface);
-    color: var(--g-muted);
-    font-family: var(--g-font-body);
+    border: 1px solid var(--w-line);
+    background: var(--w-surface);
+    color: var(--w-muted);
+    font-family: inherit;
     font-size: 13px;
     font-weight: 700;
     padding: 9px 6px;
@@ -222,9 +401,9 @@
     white-space: nowrap;
   }
   .mode-btn.active {
-    background: var(--g-ink);
-    color: var(--g-bg);
-    border-color: var(--g-ink);
+    background: var(--w-gold);
+    color: #151C26;
+    border-color: var(--w-gold);
   }
   .day-strip {
     display: flex;
@@ -243,30 +422,34 @@
     min-width: 68px;
     padding: 7px 11px;
     border-radius: 11px;
-    border: 1px solid var(--g-line);
-    background: var(--g-surface);
-    color: var(--g-ink);
+    border: 1px solid var(--w-line);
+    background: var(--w-surface);
+    color: var(--w-ink);
     cursor: pointer;
-    font-family: var(--g-font-body);
+    font-family: inherit;
   }
-  .day-chip-date { font-family: var(--g-font-display); font-size: 13px; font-weight: 800; line-height: 1.15; }
-  .day-chip-label { font-size: 11.5px; color: var(--g-muted); margin-top: 2px; white-space: nowrap; }
-  .day-chip.active { background: var(--g-ski); border-color: var(--g-ski); color: #FFFFFF; }
-  .day-chip.active .day-chip-label { color: rgba(255,255,255,0.88); }
-  .day-chip.is-otaru.active { background: var(--g-otaru); border-color: var(--g-otaru); }
-  .day-chip.is-shrine.active { background: var(--g-torii); border-color: var(--g-torii); }
+  .day-chip-date { font-family: var(--w-font-display); font-size: 13px; font-weight: 800; line-height: 1.15; }
+  .day-chip-label { font-size: 11.5px; color: var(--w-muted); margin-top: 2px; white-space: nowrap; }
+  .day-chip.active { background: var(--w-ski); border-color: var(--w-ski); color: #FFFFFF; }
+  .day-chip.active .day-chip-label { color: rgba(255,255,255,0.9); }
+  .day-chip.is-otaru.active { background: var(--w-otaru); border-color: var(--w-otaru); color: #09201D; }
+  .day-chip.is-otaru.active .day-chip-label { color: #0B2D29; }
+  .winter-app.theme-day .day-chip.is-otaru.active,
+  .winter-app.theme-day .day-chip.is-otaru.active .day-chip-label { color: #FFFFFF; }
+  .day-chip.is-shrine.active { background: var(--w-berry); border-color: var(--w-berry); color: #FFFFFF; }
 
-  /* ITINERARY */
-  .days-wrap { display: flex; flex-direction: column; gap: 22px; }
+  /* ITINERARY CARDS */
+  .days-wrap { display: flex; flex-direction: column; gap: 18px; }
   .day-block {
-    background: var(--g-surface);
-    border: 1px solid var(--g-line);
-    border-radius: var(--g-radius);
+    background: var(--w-surface);
+    border: 1px solid var(--w-line);
+    border-radius: 16px;
+    box-shadow: var(--w-shadow);
     overflow: hidden;
   }
   .day-head {
     padding: 18px 18px 14px;
-    border-bottom: 1px solid var(--g-line);
+    border-bottom: 1px solid var(--w-line);
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -279,53 +462,52 @@
     flex-wrap: wrap;
   }
   .day-date-big {
-    font-family: var(--g-font-display);
+    font-family: var(--w-font-display);
     font-size: 22px;
     font-weight: 800;
-    letter-spacing: -0.01em;
     display: flex;
     align-items: baseline;
     gap: 8px;
   }
-  .day-weekday { font-family: var(--g-font-body); font-size: 14px; font-weight: 600; color: var(--g-muted); }
+  .day-weekday { font-family: inherit; font-size: 14px; font-weight: 600; color: var(--w-muted); }
   .day-pill {
     font-size: 12px;
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 999px;
-    background: var(--g-surface-soft);
-    color: var(--g-ink);
+    background: var(--w-surface-2);
+    color: var(--w-ink);
   }
-  .day-pill.ski { background: color-mix(in srgb, var(--g-ski) 14%, var(--g-surface)); color: var(--g-ski); }
-  .day-pill.otaru { background: color-mix(in srgb, var(--g-otaru) 15%, var(--g-surface)); color: var(--g-otaru); }
-  .day-pill.shrine { background: color-mix(in srgb, var(--g-torii) 14%, var(--g-surface)); color: var(--g-torii); }
+  .day-pill.ski { background: color-mix(in srgb, var(--w-ski) 18%, var(--w-surface)); color: var(--w-ski); }
+  .day-pill.otaru { background: color-mix(in srgb, var(--w-otaru) 18%, var(--w-surface)); color: var(--w-otaru); }
+  .day-pill.shrine { background: color-mix(in srgb, var(--w-berry) 18%, var(--w-surface)); color: var(--w-berry); }
   .day-summary { margin: 0; font-size: 15.5px; font-weight: 700; line-height: 1.4; }
-  .day-tip { margin: 0; font-size: 13px; color: var(--g-muted); }
+  .day-tip { margin: 0; font-size: 13px; color: var(--w-muted); }
 
   .steps { display: flex; flex-direction: column; }
   .step {
     padding: 16px 18px;
-    border-bottom: 1px solid var(--g-line);
+    border-bottom: 1px solid var(--w-line);
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
   .step:last-child { border-bottom: none; }
   .step-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .step-time { font-family: var(--g-font-display); font-size: 14px; font-weight: 700; color: var(--g-ski); }
-  .step.is-booked .step-time { color: var(--g-torii); }
-  .step.is-otaru .step-time { color: var(--g-otaru); }
+  .step-time { font-family: var(--w-font-display); font-size: 14px; font-weight: 700; color: var(--w-gold); }
+  .step.is-booked .step-time { color: var(--w-berry); }
+  .step.is-otaru .step-time { color: var(--w-otaru); }
   .step-flag {
     font-size: 12px;
     font-weight: 700;
     padding: 2px 9px;
     border-radius: 6px;
-    background: color-mix(in srgb, var(--g-torii) 14%, var(--g-surface));
-    color: var(--g-torii);
+    background: color-mix(in srgb, var(--w-berry) 18%, var(--w-surface));
+    color: var(--w-berry);
   }
   .step-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
-  .step-body { margin: 0; font-size: 14.5px; color: var(--g-muted); max-width: 66ch; }
-  .step-body strong { color: var(--g-ink); font-weight: 600; }
+  .step-body { margin: 0; font-size: 14.5px; color: var(--w-muted); max-width: 66ch; }
+  .step-body strong { color: var(--w-ink); font-weight: 700; }
 
   .place-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
   .place-btn {
@@ -335,21 +517,22 @@
     padding: 8px 12px;
     min-height: 40px;
     border-radius: 10px;
-    background: var(--g-surface-soft);
-    color: var(--g-ink);
+    background: var(--w-surface-2);
+    color: var(--w-ink);
     font-size: 13.5px;
     font-weight: 600;
-    border: 1px solid var(--g-line);
+    border: 1px solid var(--w-line);
   }
-  .place-btn:hover { border-color: var(--g-ski); color: var(--g-ski); }
+  .place-btn:hover { border-color: var(--w-gold); color: var(--w-gold); }
   .place-btn-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .place-btn-dist { font-family: var(--g-font-display); font-size: 12px; font-weight: 600; color: var(--g-muted); }
+  .place-btn-dist { font-family: var(--w-font-display); font-size: 12px; font-weight: 600; color: var(--w-muted); }
 
   /* MAPS */
   .map-panel {
-    background: var(--g-surface);
-    border: 1px solid var(--g-line);
-    border-radius: var(--g-radius);
+    background: var(--w-surface);
+    border: 1px solid var(--w-line);
+    border-radius: 16px;
+    box-shadow: var(--w-shadow);
     padding: 16px;
     display: flex;
     flex-direction: column;
@@ -360,15 +543,15 @@
     flex: 1;
     min-height: 42px;
     border-radius: 10px;
-    border: 1px solid var(--g-line);
-    background: var(--g-surface-soft);
-    color: var(--g-muted);
-    font-family: var(--g-font-body);
+    border: 1px solid var(--w-line);
+    background: var(--w-surface-2);
+    color: var(--w-muted);
+    font-family: inherit;
     font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
   }
-  .map-switch button.active { background: var(--g-ski); color: #FFFFFF; border-color: var(--g-ski); }
+  .map-switch button.active { background: var(--w-ski); color: #FFFFFF; border-color: var(--w-ski); }
   .filter-scroll { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .filter-scroll::-webkit-scrollbar { display: none; }
   .f-pill {
@@ -376,21 +559,21 @@
     min-height: 36px;
     padding: 6px 12px;
     border-radius: 999px;
-    border: 1px solid var(--g-line);
-    background: var(--g-surface);
-    color: var(--g-muted);
-    font-family: var(--g-font-body);
+    border: 1px solid var(--w-line);
+    background: var(--w-surface);
+    color: var(--w-muted);
+    font-family: inherit;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
   }
-  .f-pill.active { background: var(--g-ink); color: var(--g-bg); border-color: var(--g-ink); }
-  .svg-frame { background: var(--g-bg); border: 1px solid var(--g-line); border-radius: 12px; overflow: hidden; }
+  .f-pill.active { background: var(--w-gold); color: #161C24; border-color: var(--w-gold); }
+  .svg-frame { background: var(--w-bg); border: 1px solid var(--w-line); border-radius: 12px; overflow: hidden; }
   .svg-frame svg { display: block; width: 100%; height: auto; }
-  .map-sheet { background: var(--g-surface-soft); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .map-sheet { background: var(--w-surface-2); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
   .map-sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
   .map-sheet-name { font-size: 16px; font-weight: 700; margin: 0; }
-  .map-sheet-meta { font-size: 13px; color: var(--g-muted); margin: 0; }
+  .map-sheet-meta { font-size: 13px; color: var(--w-muted); margin: 0; }
   .map-sheet-cta {
     align-self: flex-start;
     display: inline-flex;
@@ -399,27 +582,27 @@
     min-height: 40px;
     padding: 8px 16px;
     border-radius: 10px;
-    background: var(--g-ski);
-    color: #FFFFFF;
+    background: var(--w-gold);
+    color: #161C24;
     font-size: 14px;
     font-weight: 700;
     margin-top: 4px;
   }
 
-  /* DIRECTORY & GUIDE CARDS */
+  /* GUIDE & DIRECTORY */
   .dir-wrap, .guide-wrap { display: flex; flex-direction: column; gap: 14px; }
   .dir-search {
     width: 100%;
     min-height: 44px;
     padding: 10px 14px;
     border-radius: 11px;
-    border: 1px solid var(--g-line);
-    background: var(--g-surface);
-    color: var(--g-ink);
-    font-family: var(--g-font-body);
+    border: 1px solid var(--w-line);
+    background: var(--w-surface);
+    color: var(--w-ink);
+    font-family: inherit;
     font-size: 15px;
   }
-  .dir-count { font-size: 13px; color: var(--g-muted); margin: 0; }
+  .dir-count { font-size: 13px; color: var(--w-muted); margin: 0; }
   .dir-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -429,98 +612,423 @@
     .dir-grid { grid-template-columns: 1fr; }
   }
   .dir-card, .info-block {
-    background: var(--g-surface);
-    border: 1px solid var(--g-line);
-    border-radius: var(--g-radius);
+    background: var(--w-surface);
+    border: 1px solid var(--w-line);
+    border-radius: 16px;
+    box-shadow: var(--w-shadow);
     padding: 16px 18px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-  .info-block h2 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 800;
-  }
-  .info-block p.lead {
-    margin: 0;
-    font-size: 13.5px;
-    color: var(--g-muted);
-  }
-  .info-list {
-    display: flex;
-    flex-direction: column;
-    margin-top: 4px;
-  }
+  .info-block h2 { margin: 0; font-size: 17px; font-weight: 800; }
+  .info-block p.lead { margin: 0; font-size: 13.5px; color: var(--w-muted); }
+  .info-list { display: flex; flex-direction: column; margin-top: 4px; }
   .info-row {
     padding: 12px 0;
-    border-top: 1px solid var(--g-line);
+    border-top: 1px solid var(--w-line);
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
-  .info-row-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
+  .info-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .info-name { font-size: 15px; font-weight: 700; }
-  .info-hours {
-    font-family: var(--g-font-display);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--g-ski);
-  }
-  .info-desc { margin: 0; font-size: 13.5px; color: var(--g-muted); }
+  .info-hours { font-family: var(--w-font-display); font-size: 13px; font-weight: 700; color: var(--w-gold); }
+  .info-desc { margin: 0; font-size: 13.5px; color: var(--w-muted); }
 
   .dir-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .dir-card-name { font-size: 15.5px; font-weight: 700; margin: 0; line-height: 1.35; }
-  .dir-dist { font-family: var(--g-font-display); font-size: 12.5px; font-weight: 700; color: var(--g-muted); white-space: nowrap; padding-top: 2px; }
-  .dir-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--g-muted); }
-  .dir-cat { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--g-ink); }
-  .dir-note { margin: 0; font-size: 13.5px; color: var(--g-muted); line-height: 1.5; }
+  .dir-dist { font-family: var(--w-font-display); font-size: 12.5px; font-weight: 700; color: var(--w-muted); white-space: nowrap; padding-top: 2px; }
+  .dir-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--w-muted); }
+  .dir-cat { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--w-ink); }
+  .dir-note { margin: 0; font-size: 13.5px; color: var(--w-muted); line-height: 1.5; }
   .dir-foot {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-top: 4px;
     padding-top: 8px;
-    border-top: 1px solid var(--g-line);
+    border-top: 1px solid var(--w-line);
     font-size: 13px;
   }
-  .dir-day { font-weight: 600; color: var(--g-muted); }
-  .dir-nav-btn { font-weight: 700; color: var(--g-ski); padding: 4px 2px; }
+  .dir-day { font-weight: 600; color: var(--w-muted); }
+  .dir-nav-btn { font-weight: 700; color: var(--w-gold); padding: 4px 2px; }
 
   .hidden { display: none !important; }
   html.is-standalone body {
-    max-width: 760px;
+    max-width: 780px;
     margin: 0 auto;
-    padding: 12px 14px calc(36px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 10px calc(32px + env(safe-area-inset-bottom, 0px));
+    background: #07101E;
+  }
+  html.is-standalone.day-body body {
+    background: #DCEBFA;
   }
 </style>
 </head>
 <body>
-<div class="app">
+<div class="winter-app" id="winterApp">
 
-  <!-- HERO -->
+  <!-- Gentle Page Snowfall Overlay -->
+  <div class="snow-layer" aria-hidden="true">
+    <span class="page-flake" style="left:6%;width:5px;height:5px;animation-duration:12s;animation-delay:-1s;--f-op:0.55;"></span>
+  <span class="page-flake" style="left:15%;width:3px;height:3px;animation-duration:15s;animation-delay:-6s;--f-op:0.4;"></span>
+  <span class="page-flake" style="left:24%;width:6px;height:6px;animation-duration:13s;animation-delay:-3s;--f-op:0.5;"></span>
+  <span class="page-flake" style="left:36%;width:4px;height:4px;animation-duration:16s;animation-delay:-9s;--f-op:0.45;"></span>
+  <span class="page-flake" style="left:48%;width:5px;height:5px;animation-duration:11s;animation-delay:-2s;--f-op:0.5;"></span>
+  <span class="page-flake" style="left:60%;width:3px;height:3px;animation-duration:14s;animation-delay:-7s;--f-op:0.4;"></span>
+  <span class="page-flake" style="left:72%;width:6px;height:6px;animation-duration:13s;animation-delay:-4s;--f-op:0.5;"></span>
+  <span class="page-flake" style="left:83%;width:4px;height:4px;animation-duration:15s;animation-delay:-10s;--f-op:0.45;"></span>
+  <span class="page-flake" style="left:92%;width:5px;height:5px;animation-duration:12s;animation-delay:-5s;--f-op:0.55;"></span>
+  <span class="page-flake" style="left:29%;width:3px;height:3px;animation-duration:17s;animation-delay:-11s;--f-op:0.35;"></span>
+  <span class="page-flake" style="left:67%;width:4px;height:4px;animation-duration:16s;animation-delay:-8s;--f-op:0.4;"></span>
+  <span class="page-flake" style="left:96%;width:3px;height:3px;animation-duration:14s;animation-delay:-2s;--f-op:0.45;"></span>
+  </div>
+
+  <!-- HERO: ANIMATED HOKKAIDO CHRISTMAS SKI VILLAGE -->
   <header class="hero">
-    <svg class="hero-contours" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M-40,220 C120,170 220,250 390,170 C540,100 660,150 840,70" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
-      <path d="M-40,180 C140,120 260,210 430,130 C580,60 700,115 840,35" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
-      <path d="M-40,140 C150,80 280,165 460,90 C610,25 720,75 840,5" fill="none" stroke="#FFFFFF" stroke-width="1"/>
-      <path d="M-40,250 C180,210 310,260 510,195 C640,155 740,185 840,135" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+    <div class="scene-controls">
+      <button type="button" class="ctrl-pill" id="themeBtn" onclick="toggleDayNight()">🌙 雪夜中｜切雪日</button>
+      <button type="button" class="ctrl-pill" id="snowBtn" onclick="toggleSnow()">❄️ 下雪中</button>
+    </div>
+
+    <svg class="scene-svg" viewBox="0 0 800 310" role="img" aria-label="北海道聖誕雪景插畫：滑雪場、發光聖誕樹、薑餅屋、薑餅人與飄雪">
+      <defs>
+        <!-- Night & Day Sky Gradients -->
+        <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#081224"/>
+          <stop offset="52%" stop-color="#13294B"/>
+          <stop offset="100%" stop-color="#22456E"/>
+        </linearGradient>
+        <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7AB7EC"/>
+          <stop offset="55%" stop-color="#C4E2FB"/>
+          <stop offset="100%" stop-color="#EDF6FF"/>
+        </linearGradient>
+
+        <!-- Snow Hill Gradients -->
+        <linearGradient id="slopeNight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#D7E6F6"/>
+          <stop offset="100%" stop-color="#9BB7D6"/>
+        </linearGradient>
+        <linearGradient id="slopeDay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="100%" stop-color="#D7E9FA"/>
+        </linearGradient>
+        <linearGradient id="groundNight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E7F1FB"/>
+          <stop offset="100%" stop-color="#C4D8EE"/>
+        </linearGradient>
+        <linearGradient id="groundDay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="100%" stop-color="#E3EFFB"/>
+        </linearGradient>
+
+        <!-- Warm Glows -->
+        <radialGradient id="warmLamp" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFE28A" stop-opacity="0.72"/>
+          <stop offset="55%" stop-color="#FFB703" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#FFB703" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF3B0"/>
+          <stop offset="70%" stop-color="#FFBE3B"/>
+          <stop offset="100%" stop-color="#E88B28"/>
+        </radialGradient>
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF7D6" stop-opacity="0.9"/>
+          <stop offset="40%" stop-color="#FCE79E" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#FCE79E" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBE0" stop-opacity="1"/>
+          <stop offset="45%" stop-color="#FFE08A" stop-opacity="0.38"/>
+          <stop offset="100%" stop-color="#FFE08A" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="gingerWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C4783F"/>
+          <stop offset="100%" stop-color="#965122"/>
+        </linearGradient>
+        <linearGradient id="treeGreen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2B7A5B"/>
+          <stop offset="100%" stop-color="#154734"/>
+        </linearGradient>
+      </defs>
+
+      <!-- SKY LAYERS -->
+      <rect width="800" height="310" fill="url(#skyNight)" class="sky-night"/>
+      <rect width="800" height="310" fill="url(#skyDay)" class="sky-day"/>
+
+      <!-- NIGHT STARS & MOON -->
+      <g class="night-only">
+        <circle cx="96" cy="58" r="46" fill="url(#moonGlow)"/>
+        <circle cx="96" cy="58" r="16" fill="#FFF6D1"/>
+        <circle cx="102" cy="53" r="14" fill="#0E203C"/>
+        <circle cx="180" cy="40" r="1.4" fill="#FFF7D6" class="twinkle-1"/>
+        <circle cx="242" cy="70" r="1.2" fill="#DCEEFF" class="twinkle-2"/>
+        <circle cx="310" cy="34" r="1.6" fill="#FFF7D6" class="twinkle-3"/>
+        <circle cx="404" cy="48" r="1.2" fill="#DCEEFF" class="twinkle-1"/>
+        <circle cx="476" cy="28" r="1.5" fill="#FFF7D6" class="twinkle-2"/>
+        <circle cx="548" cy="60" r="1.3" fill="#DCEEFF" class="twinkle-3"/>
+        <circle cx="622" cy="36" r="1.4" fill="#FFF7D6" class="twinkle-1"/>
+      </g>
+
+      <!-- DAY SUN & SOFT CLOUDS -->
+      <g class="day-only">
+        <circle cx="104" cy="62" r="56" fill="url(#sunGlow)"/>
+        <circle cx="104" cy="62" r="20" fill="#FFF7CC"/>
+        <g fill="#FFFFFF" opacity="0.72">
+          <ellipse cx="265" cy="54" rx="44" ry="13"/>
+          <ellipse cx="288" cy="48" rx="28" ry="11"/>
+          <ellipse cx="535" cy="66" rx="52" ry="14"/>
+          <ellipse cx="562" cy="59" rx="30" ry="12"/>
+        </g>
+      </g>
+
+      <!-- FAR HOKKAIDO SKI SLOPE & LIFT (LEFT-CENTER BACKGROUND) -->
+      <g>
+        <!-- Back Mountain Ridge -->
+        <path d="M-20,235 L135,112 Q165,92 198,116 L365,220 L530,136 Q565,118 602,138 L820,232 L820,310 L-20,310 Z" fill="#46698F" opacity="0.45" class="night-only"/>
+        <path d="M-20,235 L135,112 Q165,92 198,116 L365,220 L530,136 Q565,118 602,138 L820,232 L820,310 L-20,310 Z" fill="#9AC2E6" opacity="0.55" class="day-only"/>
+
+        <!-- Main Ski Slope Hill -->
+        <path d="M-20,248 Q120,145 275,168 Q410,188 530,245 L-20,310 Z" fill="url(#slopeNight)" class="night-only"/>
+        <path d="M-20,248 Q120,145 275,168 Q410,188 530,245 L-20,310 Z" fill="url(#slopeDay)" class="day-only"/>
+
+        <!-- Ski Tracks curved down the slope -->
+        <path d="M168,162 Q132,182 162,202 Q192,222 145,244" fill="none" stroke="#85A9CE" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.7"/>
+        <path d="M174,164 Q138,184 168,204 Q198,224 151,246" fill="none" stroke="#85A9CE" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.55"/>
+
+        <!-- Ski Lift Towers & Moving Gondola -->
+        <g stroke="#395778" stroke-width="2" fill="none" opacity="0.8">
+          <line x1="56" y1="216" x2="56" y2="188"/>
+          <line x1="48" y1="191" x2="64" y2="191"/>
+          <line x1="196" y1="168" x2="196" y2="142"/>
+          <line x1="188" y1="145" x2="204" y2="145"/>
+          <line x1="48" y1="191" x2="215" y2="142" stroke-width="1.3"/>
+        </g>
+        <!-- Night Skiing Floodlight Glow on Slope -->
+        <g class="night-only">
+          <circle cx="56" cy="187" r="22" fill="url(#warmLamp)" opacity="0.7"/>
+          <circle cx="196" cy="141" r="24" fill="url(#warmLamp)" opacity="0.7"/>
+          <circle cx="56" cy="187" r="2.5" fill="#FFF3B0"/>
+          <circle cx="196" cy="141" r="2.5" fill="#FFF3B0"/>
+        </g>
+        <!-- Tiny Gliding Lift Chair -->
+        <g class="lift-car">
+          <line x1="58" y1="188" x2="58" y2="197" stroke="#2D4663" stroke-width="1.4"/>
+          <rect x="52" y="197" width="12" height="8" rx="2.5" fill="#D94E4E"/>
+          <rect x="54" y="199" width="8" height="3.5" rx="1" fill="#FFF2B2"/>
+        </g>
+
+        <!-- Distant Pine Trees on Ski Slope -->
+        <g fill="#1D5140" opacity="0.88">
+          <polygon points="36,232 48,200 60,232"/>
+          <polygon points="88,214 98,186 108,214"/>
+          <polygon points="246,196 257,165 268,196"/>
+          <polygon points="274,205 283,180 292,205"/>
+          <polygon points="695,232 708,196 721,232"/>
+          <polygon points="736,240 751,195 766,240"/>
+        </g>
+        <!-- Snow caps on distant pines -->
+        <g fill="#FFFFFF" opacity="0.9">
+          <polygon points="43,213 48,200 53,213"/>
+          <polygon points="94,197 98,186 102,197"/>
+          <polygon points="252,178 257,165 262,178"/>
+          <polygon points="703,209 708,196 713,209"/>
+          <polygon points="745,212 751,195 757,212"/>
+        </g>
+      </g>
+
+      <!-- FOREGROUND ROLLING SNOWY GROUND -->
+      <path d="M-20,256 Q190,224 410,250 Q610,272 820,234 L820,315 L-20,315 Z" fill="url(#groundNight)" class="night-only"/>
+      <path d="M-20,256 Q190,224 410,250 Q610,272 820,234 L820,315 L-20,315 Z" fill="url(#groundDay)" class="day-only"/>
+      <path d="M-20,282 Q230,258 465,280 Q650,295 820,268 L820,315 L-20,315 Z" fill="#FFFFFF" opacity="0.65"/>
+
+      <!-- WARM GROUND LIGHT SPILL (NIGHT ONLY) -->
+      <g class="night-only">
+        <ellipse cx="475" cy="264" rx="95" ry="22" fill="url(#warmLamp)" opacity="0.72"/>
+        <ellipse cx="268" cy="266" rx="75" ry="18" fill="url(#warmLamp)" opacity="0.68"/>
+      </g>
+
+      <!-- SWAYING CHRISTMAS TREE (LEFT-CENTER FOREGROUND) -->
+      <g class="tree-sway">
+        <!-- Trunk -->
+        <rect x="258" y="242" width="20" height="26" rx="3" fill="#6D4325"/>
+        <!-- Snow shadow under tree -->
+        <ellipse cx="268" cy="268" rx="44" ry="8" fill="#89A9C9" opacity="0.32"/>
+
+        <!-- Tree Layers -->
+        <path d="M268,142 L214,244 Q268,255 322,244 Z" fill="url(#treeGreen)"/>
+        <path d="M268,110 L224,200 Q268,210 312,200 Z" fill="url(#treeGreen)"/>
+        <path d="M268,84 L236,158 Q268,166 300,158 Z" fill="url(#treeGreen)"/>
+
+        <!-- Fresh Snow Frosting on Boughs -->
+        <path d="M268,84 L250,124 Q268,131 286,124 Z" fill="#F6FAFF" opacity="0.9"/>
+        <path d="M234,157 Q250,164 268,160 Q286,164 302,157 Q296,150 286,152 Q268,156 250,152 Q240,150 234,157 Z" fill="#F6FAFF" opacity="0.86"/>
+        <path d="M222,199 Q244,207 268,203 Q292,207 314,199 Q306,191 294,195 Q268,199 242,195 Q230,191 222,199 Z" fill="#F6FAFF" opacity="0.84"/>
+
+        <!-- Fairy Light Garlands -->
+        <path d="M244,146 Q268,160 293,144" fill="none" stroke="#FFE082" stroke-width="1.6" opacity="0.85"/>
+        <path d="M231,186 Q268,203 305,184" fill="none" stroke="#FFE082" stroke-width="1.6" opacity="0.85"/>
+        <path d="M220,228 Q268,246 316,226" fill="none" stroke="#FFE082" stroke-width="1.6" opacity="0.85"/>
+
+        <!-- Twinkling Ornaments & Lights -->
+        <circle cx="255" cy="149" r="3.8" fill="#FF6B6B" class="twinkle-1"/>
+        <circle cx="278" cy="151" r="3.5" fill="#FFE066" class="twinkle-2"/>
+        <circle cx="242" cy="190" r="4.2" fill="#6BE0F2" class="twinkle-3"/>
+        <circle cx="268" cy="194" r="4.4" fill="#FF6B6B" class="twinkle-1"/>
+        <circle cx="294" cy="188" r="3.8" fill="#FFE066" class="twinkle-2"/>
+        <circle cx="234" cy="231" r="4.3" fill="#FFE066" class="twinkle-2"/>
+        <circle cx="258" cy="237" r="4.5" fill="#FF6B6B" class="twinkle-3"/>
+        <circle cx="283" cy="236" r="4.2" fill="#6BE0F2" class="twinkle-1"/>
+        <circle cx="305" cy="229" r="4.0" fill="#FFE066" class="twinkle-2"/>
+
+        <!-- Glowing Star on Top -->
+        <circle cx="268" cy="78" r="22" fill="url(#warmLamp)" class="night-only twinkle-1"/>
+        <polygon points="268,64 272,73 282,74 274,80 276,90 268,85 260,90 262,80 254,74 264,73" fill="#FFD54F" stroke="#FFF6CC" stroke-width="1"/>
+      </g>
+
+      <!-- COZY GINGERBREAD HOUSE (CENTER-RIGHT) -->
+      <g>
+        <!-- Chimney & Drifting Smoke -->
+        <g fill="#E5EFFA" opacity="0.65">
+          <circle cx="526" cy="138" r="6" class="smoke-1"/>
+          <circle cx="531" cy="132" r="7.5" class="smoke-2"/>
+          <circle cx="524" cy="136" r="5.5" class="smoke-3"/>
+        </g>
+        <rect x="514" y="142" width="22" height="36" rx="2" fill="#8C491F" stroke="#FFF5E6" stroke-width="2"/>
+        <path d="M510,144 Q525,135 540,144 Q538,150 525,149 Q512,150 510,144 Z" fill="#FFFFFF"/>
+
+        <!-- House Shadow -->
+        <ellipse cx="475" cy="264" rx="82" ry="11" fill="#89A9C9" opacity="0.32"/>
+
+        <!-- Gingerbread Walls -->
+        <path d="M405,190 L545,190 L545,262 L405,262 Z" fill="url(#gingerWall)"/>
+        <polygon points="405,190 475,134 545,190" fill="url(#gingerWall)"/>
+
+        <!-- Icing Corner Trim & Candy Pillars -->
+        <rect x="403" y="192" width="8" height="70" rx="4" fill="#FFFFFF"/>
+        <path d="M403,202 L411,208 M403,216 L411,222 M403,230 L411,236 M403,244 L411,250" stroke="#D94444" stroke-width="3"/>
+        <rect x="539" y="192" width="8" height="70" rx="4" fill="#FFFFFF"/>
+        <path d="M539,202 L547,208 M539,216 L547,222 M539,230 L547,236 M539,244 L547,250" stroke="#D94444" stroke-width="3"/>
+
+        <!-- Snow-Frosted Scalloped Roof -->
+        <path d="M388,196 L475,122 L562,196 L549,202 L475,139 L401,202 Z" fill="#FFFFFF"/>
+        <!-- Cute Icing Scallops along eaves -->
+        <g fill="#FFFFFF">
+          <circle cx="406" cy="197" r="6"/><circle cx="420" cy="197" r="6"/><circle cx="434" cy="197" r="6"/>
+          <circle cx="448" cy="197" r="6"/><circle cx="462" cy="197" r="6"/><circle cx="476" cy="197" r="6"/>
+          <circle cx="490" cy="197" r="6"/><circle cx="504" cy="197" r="6"/><circle cx="518" cy="197" r="6"/>
+          <circle cx="532" cy="197" r="6"/><circle cx="544" cy="197" r="6"/>
+        </g>
+        <!-- Gumdrop Roof Candies -->
+        <circle cx="436" cy="166" r="4.5" fill="#E84A4A"/>
+        <circle cx="456" cy="149" r="4.5" fill="#3CC7A6"/>
+        <circle cx="475" cy="134" r="5"   fill="#FFD166"/>
+        <circle cx="494" cy="149" r="4.5" fill="#E84A4A"/>
+        <circle cx="514" cy="166" r="4.5" fill="#3CC7A6"/>
+
+        <!-- Glowing Round Attic Window -->
+        <circle cx="475" cy="172" r="11" fill="url(#windowGlow)" stroke="#FFFFFF" stroke-width="2.5" class="win-glow"/>
+        <line x1="475" y1="161" x2="475" y2="183" stroke="#9E5626" stroke-width="1.6"/>
+        <line x1="464" y1="172" x2="486" y2="172" stroke="#9E5626" stroke-width="1.6"/>
+
+        <!-- Arched Gingerbread Door -->
+        <path d="M457,262 L457,225 A18,18 0 0 1 493,225 L493,262 Z" fill="#6F3816" stroke="#FFFFFF" stroke-width="3"/>
+        <circle cx="485" cy="242" r="2.6" fill="#FFD166"/>
+        <!-- Mini Christmas Wreath on Door -->
+        <circle cx="475" cy="226" r="7" fill="none" stroke="#2D8A61" stroke-width="3.2"/>
+        <circle cx="475" cy="220" r="2.2" fill="#E84A4A"/>
+
+        <!-- Left & Right Warm Glowing Windows -->
+        <rect x="418" y="216" width="26" height="24" rx="4" fill="url(#windowGlow)" stroke="#FFFFFF" stroke-width="2.5" class="win-glow"/>
+        <line x1="431" y1="216" x2="431" y2="240" stroke="#9E5626" stroke-width="1.8"/>
+        <line x1="418" y1="228" x2="444" y2="228" stroke="#9E5626" stroke-width="1.8"/>
+
+        <rect x="506" y="216" width="26" height="24" rx="4" fill="url(#windowGlow)" stroke="#FFFFFF" stroke-width="2.5" class="win-glow"/>
+        <line x1="519" y1="216" x2="519" y2="240" stroke="#9E5626" stroke-width="1.8"/>
+        <line x1="506" y1="228" x2="532" y2="228" stroke="#9E5626" stroke-width="1.8"/>
+
+        <!-- Swaying String of Warm Fairy Lights between Tree & House -->
+        <g class="garland-sway">
+          <path d="M294,186 Q348,216 404,195" fill="none" stroke="#DCE7F5" stroke-width="1.3" opacity="0.8"/>
+          <circle cx="316" cy="197" r="3.4" fill="#FFE066" class="twinkle-1"/>
+          <circle cx="338" cy="204" r="3.4" fill="#FF6B6B" class="twinkle-2"/>
+          <circle cx="360" cy="205" r="3.4" fill="#6BE0F2" class="twinkle-3"/>
+          <circle cx="382" cy="201" r="3.4" fill="#FFE066" class="twinkle-1"/>
+        </g>
+      </g>
+
+      <!-- CHEERFUL SWAYING GINGERBREAD MAN (RIGHT OF HOUSE) -->
+      <g class="ginger-sway">
+        <ellipse cx="606" cy="267" rx="18" ry="4.5" fill="#89A9C9" opacity="0.35"/>
+        <!-- Body, Arms & Legs -->
+        <line x1="592" y1="234" x2="578" y2="224" stroke="#B96A32" stroke-width="9" stroke-linecap="round"/>
+        <line x1="620" y1="234" x2="635" y2="220" stroke="#B96A32" stroke-width="9" stroke-linecap="round"/>
+        <line x1="599" y1="252" x2="594" y2="265" stroke="#B96A32" stroke-width="9.5" stroke-linecap="round"/>
+        <line x1="613" y1="252" x2="618" y2="265" stroke="#B96A32" stroke-width="9.5" stroke-linecap="round"/>
+        <rect x="592" y="224" width="28" height="33" rx="12" fill="#B96A32"/>
+        <!-- Head -->
+        <circle cx="606" cy="212" r="14.5" fill="#C4743B"/>
+        <!-- White Icing Cuffs -->
+        <line x1="581" y1="227" x2="585" y2="222" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="628" y1="221" x2="633" y2="226" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="591" y1="261" x2="598" y2="261" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="614" y1="261" x2="621" y2="261" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Cute Eyes, Cheeks & Smile -->
+        <circle cx="601" cy="210" r="2" fill="#2A170C"/>
+        <circle cx="611" cy="210" r="2" fill="#2A170C"/>
+        <circle cx="597" cy="214" r="2.2" fill="#F28482" opacity="0.7"/>
+        <circle cx="615" cy="214" r="2.2" fill="#F28482" opacity="0.7"/>
+        <path d="M601,216 Q606,221 611,216" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        <!-- Festive Red Winter Scarf -->
+        <rect x="594" y="223" width="24" height="6" rx="3" fill="#D94444"/>
+        <path d="M612,228 L617,240 L623,238 L618,227 Z" fill="#D94444"/>
+        <!-- Gumdrop Buttons -->
+        <circle cx="606" cy="236" r="2.8" fill="#3CC7A6"/>
+        <circle cx="606" cy="245" r="2.8" fill="#FFD166"/>
+      </g>
+
+      <!-- FALLING SNOWFLAKES INSIDE THE SCENE -->
+      <g aria-hidden="true">
+        <circle class="snow-dot sf-a" cx="45" cy="-10" r="2.2" fill="#FFFFFF" opacity="0.85" style="animation-duration:7.5s;animation-delay:0.0s;"/>
+          <circle class="snow-dot sf-b" cx="108" cy="-10" r="3.0" fill="#FFFFFF" opacity="0.7" style="animation-duration:9.2s;animation-delay:-3.1s;"/>
+          <circle class="snow-dot sf-a" cx="168" cy="-10" r="1.8" fill="#FFFFFF" opacity="0.9" style="animation-duration:6.8s;animation-delay:-1.4s;"/>
+          <circle class="snow-dot sf-b" cx="225" cy="-10" r="2.6" fill="#FFFFFF" opacity="0.75" style="animation-duration:8.4s;animation-delay:-5.2s;"/>
+          <circle class="snow-dot sf-a" cx="284" cy="-10" r="3.4" fill="#FFFFFF" opacity="0.65" style="animation-duration:10.5s;animation-delay:-2.0s;"/>
+          <circle class="snow-dot sf-b" cx="342" cy="-10" r="2.0" fill="#FFFFFF" opacity="0.85" style="animation-duration:7.2s;animation-delay:-4.6s;"/>
+          <circle class="snow-dot sf-a" cx="398" cy="-10" r="2.8" fill="#FFFFFF" opacity="0.8" style="animation-duration:8.9s;animation-delay:-0.8s;"/>
+          <circle class="snow-dot sf-b" cx="452" cy="-10" r="1.9" fill="#FFFFFF" opacity="0.9" style="animation-duration:6.5s;animation-delay:-3.9s;"/>
+          <circle class="snow-dot sf-a" cx="512" cy="-10" r="3.1" fill="#FFFFFF" opacity="0.7" style="animation-duration:9.6s;animation-delay:-6.0s;"/>
+          <circle class="snow-dot sf-b" cx="568" cy="-10" r="2.3" fill="#FFFFFF" opacity="0.85" style="animation-duration:7.8s;animation-delay:-2.4s;"/>
+          <circle class="snow-dot sf-a" cx="625" cy="-10" r="2.9" fill="#FFFFFF" opacity="0.75" style="animation-duration:8.6s;animation-delay:-4.8s;"/>
+          <circle class="snow-dot sf-b" cx="682" cy="-10" r="2.1" fill="#FFFFFF" opacity="0.9" style="animation-duration:7.1s;animation-delay:-1.2s;"/>
+          <circle class="snow-dot sf-a" cx="738" cy="-10" r="3.3" fill="#FFFFFF" opacity="0.65" style="animation-duration:9.8s;animation-delay:-5.5s;"/>
+          <circle class="snow-dot sf-b" cx="775" cy="-10" r="2.0" fill="#FFFFFF" opacity="0.85" style="animation-duration:6.9s;animation-delay:-3.3s;"/>
+          <circle class="snow-dot sf-a" cx="82" cy="-10" r="1.5" fill="#FFFFFF" opacity="0.55" style="animation-duration:11.2s;animation-delay:-7.1s;"/>
+          <circle class="snow-dot sf-b" cx="202" cy="-10" r="1.6" fill="#FFFFFF" opacity="0.6" style="animation-duration:10.4s;animation-delay:-2.8s;"/>
+          <circle class="snow-dot sf-a" cx="318" cy="-10" r="1.7" fill="#FFFFFF" opacity="0.55" style="animation-duration:11.8s;animation-delay:-6.2s;"/>
+          <circle class="snow-dot sf-b" cx="478" cy="-10" r="1.5" fill="#FFFFFF" opacity="0.6" style="animation-duration:10.8s;animation-delay:-4.1s;"/>
+          <circle class="snow-dot sf-a" cx="596" cy="-10" r="1.8" fill="#FFFFFF" opacity="0.55" style="animation-duration:11.5s;animation-delay:-8.0s;"/>
+          <circle class="snow-dot sf-b" cx="710" cy="-10" r="1.6" fill="#FFFFFF" opacity="0.6" style="animation-duration:10.1s;animation-delay:-1.9s;"/>
+          <circle class="snow-dot sf-a" cx="138" cy="-10" r="2.4" fill="#FFFFFF" opacity="0.78" style="animation-duration:8.2s;animation-delay:-6.5s;"/>
+          <circle class="snow-dot sf-b" cx="370" cy="-10" r="2.5" fill="#FFFFFF" opacity="0.75" style="animation-duration:9.0s;animation-delay:-7.3s;"/>
+          <circle class="snow-dot sf-a" cx="538" cy="-10" r="2.2" fill="#FFFFFF" opacity="0.82" style="animation-duration:7.6s;animation-delay:-0.5s;"/>
+          <circle class="snow-dot sf-b" cx="654" cy="-10" r="2.7" fill="#FFFFFF" opacity="0.74" style="animation-duration:8.8s;animation-delay:-3.7s;"/>
+      </g>
     </svg>
-    <div class="hero-inner">
-      <div class="hero-top">
+
+    <!-- HERO DETAILS FOOTER -->
+    <div class="hero-body">
+      <div class="hero-title-row">
         <div>
           <h1 class="hero-dates">12.17 — 12.22</h1>
-          <p class="hero-title">北海道六日滑雪與札幌美食手冊</p>
+          <p class="hero-sub">北海道聖誕粉雪手冊・札幌・手稻・朝里川・小樽</p>
         </div>
-        <div class="hero-actions">
-          <a class="hero-map-btn" href="https://maps.app.goo.gl/k9rpUkzy2uRnpXk76?g_st=i" target="_blank" rel="noopener">原 Google 清單</a>
-          <a class="hero-map-btn" href="https://www.google.com/maps/place/MORGANITE/@43.0588865,141.3276734,19z" target="_blank" rel="noopener">住宿位置</a>
+        <div class="hero-links">
+          <a class="chip-link" href="https://maps.app.goo.gl/k9rpUkzy2uRnpXk76?g_st=i" target="_blank" rel="noopener">原 Google 清單</a>
+          <a class="chip-link" href="https://www.google.com/maps/place/MORGANITE/@43.0588865,141.3276734,19z" target="_blank" rel="noopener">住宿 MORGANITE</a>
         </div>
       </div>
 
@@ -536,9 +1044,9 @@
           <span class="ticket-sub">15:00 札幌站搭 JR 去機場</span>
         </div>
         <div class="ticket-cell">
-          <span class="ticket-label">住宿基地・必訪重點</span>
-          <span class="ticket-val">MORGANITE</span>
-          <span class="ticket-sub">12/18 羊八｜諏訪神社｜千秋庵</span>
+          <span class="ticket-label">必訪＆預約重點</span>
+          <span class="ticket-val">12/18 20:00 羊八</span>
+          <span class="ticket-sub">諏訪神社｜千秋庵巴里銅鑼</span>
         </div>
       </div>
 
@@ -578,71 +1086,71 @@
     <div id="mapRegionBox">
       <div class="svg-frame">
         <svg viewBox="0 0 800 360" role="img" aria-label="小樽、朝里川、手稻、札幌與新千歲動線圖">
-          <path d="M0,0 L800,0 L800,66 Q580,78 430,68 Q240,56 125,92 Q50,112 0,100 Z" fill="color-mix(in srgb, var(--g-ski) 11%, transparent)"/>
-          <text x="28" y="38" font-size="13" font-weight="700" fill="var(--g-muted)">石狩灣（日本海）— 晴天從朝里川雪道可遠眺海景</text>
+          <path d="M0,0 L800,0 L800,66 Q580,78 430,68 Q240,56 125,92 Q50,112 0,100 Z" fill="color-mix(in srgb, var(--w-ski) 14%, transparent)"/>
+          <text x="28" y="38" font-size="13" font-weight="700" fill="var(--w-muted)">石狩灣（日本海）— 晴天從朝里川雪道可遠眺海景</text>
 
-          <path d="M88,136 L228,148 L398,164 L548,184 L718,274" fill="none" stroke="var(--g-line)" stroke-width="8" stroke-linecap="round"/>
-          <path d="M88,136 L228,148 L398,164 L548,184 L718,274" fill="none" stroke="var(--g-ink)" stroke-width="2" stroke-dasharray="6 5" opacity="0.5"/>
+          <path d="M88,136 L228,148 L398,164 L548,184 L718,274" fill="none" stroke="var(--w-line)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M88,136 L228,148 L398,164 L548,184 L718,274" fill="none" stroke="var(--w-ink)" stroke-width="2" stroke-dasharray="6 5" opacity="0.5"/>
 
-          <path d="M228,148 L215,264" fill="none" stroke="var(--g-otaru)" stroke-width="4" stroke-linecap="round"/>
-          <path d="M88,136 Q122,222 215,264" fill="none" stroke="var(--g-otaru)" stroke-width="3" stroke-dasharray="6 4"/>
-          <path d="M398,164 L388,264" fill="none" stroke="var(--g-ski)" stroke-width="4" stroke-linecap="round"/>
-          <path d="M548,184 L568,118" fill="none" stroke="var(--g-torii)" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M548,184 L490,236" fill="none" stroke="var(--g-torii)" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <path d="M228,148 L215,264" fill="none" stroke="var(--w-otaru)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M88,136 Q122,222 215,264" fill="none" stroke="var(--w-otaru)" stroke-width="3" stroke-dasharray="6 4"/>
+          <path d="M398,164 L388,264" fill="none" stroke="var(--w-ski)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M548,184 L568,118" fill="none" stroke="var(--w-berry)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M548,184 L490,236" fill="none" stroke="var(--w-berry)" stroke-width="2.5" stroke-dasharray="4 3"/>
 
           <g font-size="12" font-weight="700">
-            <rect x="260" y="128" width="104" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-line)"/>
-            <text x="312" y="144" text-anchor="middle" fill="var(--g-ink)">JR 約 21 分</text>
+            <rect x="260" y="128" width="104" height="24" rx="12" fill="var(--w-surface)" stroke="var(--w-line)"/>
+            <text x="312" y="144" text-anchor="middle" fill="var(--w-ink)">JR 約 21 分</text>
 
-            <rect x="428" y="144" width="90" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-line)"/>
-            <text x="473" y="160" text-anchor="middle" fill="var(--g-ink)">JR 16 分</text>
+            <rect x="428" y="144" width="90" height="24" rx="12" fill="var(--w-surface)" stroke="var(--w-line)"/>
+            <text x="473" y="160" text-anchor="middle" fill="var(--w-ink)">JR 16 分</text>
 
-            <rect x="594" y="198" width="134" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-line)"/>
-            <text x="661" y="214" text-anchor="middle" fill="var(--g-ink)">快速 Airport 38 分</text>
+            <rect x="594" y="198" width="134" height="24" rx="12" fill="var(--w-surface)" stroke="var(--w-line)"/>
+            <text x="661" y="214" text-anchor="middle" fill="var(--w-ink)">快速 Airport 38 分</text>
 
-            <rect x="64" y="204" width="130" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-otaru)"/>
-            <text x="129" y="220" text-anchor="middle" fill="var(--g-otaru)">13號巴士 30分進小樽</text>
+            <rect x="64" y="204" width="130" height="24" rx="12" fill="var(--w-surface)" stroke="var(--w-otaru)"/>
+            <text x="129" y="220" text-anchor="middle" fill="var(--w-otaru)">13號巴士 30分進小樽</text>
 
-            <rect x="234" y="196" width="94" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-otaru)"/>
-            <text x="281" y="212" text-anchor="middle" fill="var(--g-otaru)">13號 15 分</text>
+            <rect x="234" y="196" width="94" height="24" rx="12" fill="var(--w-surface)" stroke="var(--w-otaru)"/>
+            <text x="281" y="212" text-anchor="middle" fill="var(--w-otaru)">13號 15 分</text>
 
-            <rect x="400" y="206" width="92" height="24" rx="12" fill="var(--g-surface)" stroke="var(--g-ski)"/>
-            <text x="446" y="222" text-anchor="middle" fill="var(--g-ski)">巴士 20 分</text>
+            <rect x="400" y="206" width="92" height="24" rx="12" fill="var(--w-surface)" stroke="var(--w-ski)"/>
+            <text x="446" y="222" text-anchor="middle" fill="var(--w-ski)">巴士 20 分</text>
           </g>
 
-          <circle cx="88" cy="136" r="11" fill="var(--g-otaru)" stroke="var(--g-surface)" stroke-width="3"/>
-          <text x="88" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="var(--g-ink)">小樽運河</text>
-          <text x="88" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="var(--g-muted)" id="regOtaru">12/20 下午～晚</text>
+          <circle cx="88" cy="136" r="11" fill="var(--w-otaru)" stroke="var(--w-surface)" stroke-width="3"/>
+          <text x="88" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="var(--w-ink)">小樽運河</text>
+          <text x="88" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="var(--w-muted)" id="regOtaru">12/20 下午～晚</text>
 
-          <circle cx="228" cy="148" r="7" fill="var(--g-surface)" stroke="var(--g-otaru)" stroke-width="3"/>
-          <text x="228" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="var(--g-ink)">JR 小樽築港</text>
+          <circle cx="228" cy="148" r="7" fill="var(--w-surface)" stroke="var(--w-otaru)" stroke-width="3"/>
+          <text x="228" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="var(--w-ink)">JR 小樽築港</text>
 
-          <circle cx="215" cy="264" r="12" fill="var(--g-otaru)" stroke="var(--g-surface)" stroke-width="3"/>
-          <text x="215" y="295" text-anchor="middle" font-size="14" font-weight="800" fill="var(--g-ink)">朝里川溫泉滑雪場</text>
-          <text x="215" y="313" text-anchor="middle" font-size="12" fill="var(--g-muted)" id="regAsari">12/20 上午（巴士約 1 小時 1 班）</text>
+          <circle cx="215" cy="264" r="12" fill="var(--w-otaru)" stroke="var(--w-surface)" stroke-width="3"/>
+          <text x="215" y="295" text-anchor="middle" font-size="14" font-weight="800" fill="var(--w-ink)">朝里川溫泉滑雪場</text>
+          <text x="215" y="313" text-anchor="middle" font-size="12" fill="var(--w-muted)" id="regAsari">12/20 上午（巴士約 1 小時 1 班）</text>
 
-          <circle cx="398" cy="164" r="7" fill="var(--g-surface)" stroke="var(--g-ski)" stroke-width="3"/>
-          <text x="398" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="var(--g-ink)">JR 手稻站</text>
+          <circle cx="398" cy="164" r="7" fill="var(--w-surface)" stroke="var(--w-ski)" stroke-width="3"/>
+          <text x="398" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="var(--w-ink)">JR 手稻站</text>
 
-          <circle cx="388" cy="264" r="12" fill="var(--g-ski)" stroke="var(--g-surface)" stroke-width="3"/>
-          <text x="388" y="295" text-anchor="middle" font-size="14" font-weight="800" fill="var(--g-ink)">札幌手稻滑雪場</text>
-          <text x="388" y="313" text-anchor="middle" font-size="12" fill="var(--g-muted)" id="regTeine">12/18・12/19（距札幌最近）</text>
+          <circle cx="388" cy="264" r="12" fill="var(--w-ski)" stroke="var(--w-surface)" stroke-width="3"/>
+          <text x="388" y="295" text-anchor="middle" font-size="14" font-weight="800" fill="var(--w-ink)">札幌手稻滑雪場</text>
+          <text x="388" y="313" text-anchor="middle" font-size="12" fill="var(--w-muted)" id="regTeine">12/18・12/19（距札幌最近）</text>
 
-          <circle cx="568" cy="118" r="9.5" fill="var(--g-torii)" stroke="var(--g-surface)" stroke-width="2.5"/>
-          <text x="582" y="114" font-size="13" font-weight="800" fill="var(--g-torii)">札幌諏訪神社（首選）</text>
-          <text x="582" y="130" font-size="11.5" fill="var(--g-muted)">札幌站北側・緊鄰北海道大學</text>
+          <circle cx="568" cy="118" r="9.5" fill="var(--w-berry)" stroke="var(--w-surface)" stroke-width="2.5"/>
+          <text x="582" y="114" font-size="13" font-weight="800" fill="var(--w-berry)">札幌諏訪神社（首選）</text>
+          <text x="582" y="130" font-size="11.5" fill="var(--w-muted)">札幌站北側・緊鄰北海道大學</text>
 
-          <circle cx="548" cy="184" r="13" fill="var(--g-torii)" stroke="var(--g-surface)" stroke-width="3"/>
-          <text x="564" y="176" font-size="14" font-weight="800" fill="var(--g-ink)">MORGANITE</text>
-          <text x="564" y="192" font-size="12" fill="var(--g-muted)">札幌西 18 丁目基地</text>
+          <circle cx="548" cy="184" r="13" fill="var(--w-gold)" stroke="var(--w-surface)" stroke-width="3"/>
+          <text x="564" y="176" font-size="14" font-weight="800" fill="var(--w-ink)">MORGANITE</text>
+          <text x="564" y="192" font-size="12" fill="var(--w-muted)">札幌西 18 丁目基地</text>
 
-          <circle cx="490" cy="236" r="8" fill="var(--g-surface)" stroke="var(--g-torii)" stroke-width="3"/>
-          <text x="490" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--g-ink)">北海道神宮（次選）</text>
-          <text x="490" y="278" text-anchor="middle" font-size="11" fill="var(--g-muted)">西18丁目搭 1 站</text>
+          <circle cx="490" cy="236" r="8" fill="var(--w-surface)" stroke="var(--w-berry)" stroke-width="3"/>
+          <text x="490" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--w-ink)">北海道神宮（次選）</text>
+          <text x="490" y="278" text-anchor="middle" font-size="11" fill="var(--w-muted)">西18丁目搭 1 站</text>
 
-          <circle cx="718" cy="274" r="12" fill="var(--g-ink)" stroke="var(--g-surface)" stroke-width="3"/>
-          <text x="718" y="305" text-anchor="middle" font-size="14" font-weight="800" fill="var(--g-ink)">新千歲機場</text>
-          <text x="718" y="323" text-anchor="middle" font-size="12" fill="var(--g-muted)">12/17 17:15 抵｜12/22 18:15 飛</text>
+          <circle cx="718" cy="274" r="12" fill="var(--w-ink)" stroke="var(--w-surface)" stroke-width="3"/>
+          <text x="718" y="305" text-anchor="middle" font-size="14" font-weight="800" fill="var(--w-ink)">新千歲機場</text>
+          <text x="718" y="323" text-anchor="middle" font-size="12" fill="var(--w-muted)">12/17 17:15 抵｜12/22 18:15 飛</text>
         </svg>
       </div>
     </div>
@@ -666,7 +1174,6 @@
   <!-- SECTION 3: DEPARTMENT STORES, SKI STORAGE & EXTRA PICKS -->
   <section id="secGuide" class="guide-wrap hidden">
 
-    <!-- Ski Board Storage -->
     <article class="info-block">
       <h2>雪板與行李存放攻略（黑貓大通營業所＋替代方案）</h2>
       <p class="lead">去滑雪最怕滑完還要扛雪板逛街或趕飛機，以下四個存放點依動線整理：</p>
@@ -704,7 +1211,6 @@
       </div>
     </article>
 
-    <!-- Department Stores -->
     <article class="info-block">
       <h2>百貨公司營業時間（由近到遠・含住宿旁推薦）</h2>
       <p class="lead">日本百貨商場大多 19:00–20:00 就關門（餐廳與超市較晚），建議先逛賣場再吃晚餐：</p>
@@ -738,7 +1244,7 @@
             <span class="info-name">丸井今井札幌本店 ＆ 札幌三越（大通老牌百貨）</span>
             <span class="info-hours">10:00/10:30 – 19:00/19:30</span>
           </div>
-          <p class="info-desc">大通站直結，地下美食街（デパ地下）與日系精品極強。<strong>注意打烊較早（三越一般樓層 19:00、丸井今井 19:30）</strong>。</p>
+          <p class="info-desc">大通站直結，地下美食街與日系精品極強。<strong>注意打烊較早（三越一般樓層 19:00、丸井今井 19:30）</strong>。</p>
           <div class="place-links">
             <a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E4%BA%95%E4%BB%8A%E4%BA%95%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">丸井今井地圖</a>
             <a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E4%B8%89%E8%B6%8A" target="_blank" rel="noopener">札幌三越地圖</a>
@@ -758,7 +1264,6 @@
       </div>
     </article>
 
-    <!-- Extra Photo & Shopping Picks -->
     <article class="info-block">
       <h2>額外推薦：12 月札幌必拍景點＆伴手禮好去處</h2>
       <p class="lead">避開繞遠路，精選 6 個跟你的動線超順的冬季打卡點：</p>
@@ -768,7 +1273,7 @@
             <span class="info-name">北海道廳舊本廳舍（紅磚廳舍）</span>
             <span class="info-hours">08:45–21:00</span>
           </div>
-          <p class="info-desc">2025 年 7 月才剛整修重新開館！雪地配紅磚超好拍，1F 還有白色戀人全新概念店「Akarenga sweets labo」限定現烤紅磚三明治餅乾，位在札幌站與大通之間。</p>
+          <p class="info-desc">2025 年 7 月剛整修重新開館！雪地配紅磚超好拍，1F 還有白色戀人全新概念店「Akarenga sweets labo」限定現烤紅磚三明治餅乾，位在札幌站與大通之間。</p>
           <div class="place-links"><a class="place-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%E5%BA%81%E6%97%A7%E6%9C%AC%E5%BA%81%E8%88%8E" target="_blank" rel="noopener">開 Google 地圖</a></div>
         </div>
         <div class="info-row">
@@ -841,14 +1346,16 @@
 const PLACES = [{"id": 1, "name": "室蘭やきとり 鳥辰 狸小路店", "lat": 43.0568671, "lng": 141.3512088, "cat": "meal", "zone": "狸小路 5 丁目", "day": "D3・D5", "note": "室蘭豚肉洋蔥串燒配黃芥末，狸小路人氣居酒屋", "dist": 1.91}, {"id": 2, "name": "Professor Maruyama Curry（圓山教授）", "lat": 43.0535468, "lng": 141.3260933, "cat": "curry", "zone": "圓山・西18丁目", "day": "D1・D6", "note": "離住宿走路 7 分鐘，濃郁蝦高湯海鮮咖哩，營業到 22:00", "dist": 0.62}, {"id": 3, "name": "雅瑪多運輸 札幌大通營業所", "lat": 43.0575048, "lng": 141.351731, "cat": "util", "zone": "大通・狸小路", "day": "D4・D5・D6", "note": "08:00–20:00｜提供雪板臨時寄放；若要寄新千歲機場須提前 2 天（需保護袋）", "dist": 1.94}, {"id": 4, "name": "Sapporo Dominica（札幌ドミニカ）", "lat": 43.0547818, "lng": 141.3543874, "cat": "curry", "zone": "薄野", "day": "D2・D3", "note": "薄野人氣湯咖哩，四種湯底可選，離羊八步行 5 分鐘", "dist": 2.2}, {"id": 5, "name": "根室杉山水產 UME堂", "lat": 43.0705934, "lng": 141.3203261, "cat": "seafood", "zone": "場外市場", "day": "D5", "note": "場外市場水產直營海鮮丼，從住宿搭車只要 5 分鐘", "dist": 1.43}, {"id": 6, "name": "北海道神宮（原札幌神社）", "lat": 43.054333, "lng": 141.3077928, "cat": "sight", "zone": "圓山公園", "day": "D6（次選）", "note": "次選神社！西18丁目搭 1 站即達；12 月 07:00–16:00（御守 09:00 開）", "dist": 1.71}, {"id": 7, "name": "Donguri Odori（どんぐり 大通店）", "lat": 43.0603912, "lng": 141.3556338, "cat": "cafe", "zone": "大通", "day": "D5", "note": "札幌國民麵包店，招牌竹輪麵包，在大通 Le Trois 一樓", "dist": 2.26}, {"id": 8, "name": "Suwa Shrine（札幌諏訪神社）", "lat": 43.0758455, "lng": 141.3537926, "cat": "sight", "zone": "札幌站北側", "day": "D6（首選）", "note": "首選神社！花手水、長尾山雀御守、剪紙／透明御朱印（社務所 09:00–17:00）", "dist": 2.82}, {"id": 9, "name": "Bem Bera network company", "lat": 43.0568282, "lng": 141.3480237, "cat": "curry", "zone": "狸小路 7 丁目", "day": "D3・D5", "note": "1994 年老字號個性派湯咖哩，香料層次平衡", "dist": 1.65}, {"id": 10, "name": "Oguma Shoten（小熊商店）", "lat": 43.058311, "lng": 141.358181, "cat": "seafood", "zone": "二條市場", "day": "D5", "note": "二條市場內小巧高人氣海鮮丼", "dist": 2.46}, {"id": 11, "name": "SEIS（酒と銀シャリ せいす）", "lat": 43.0568221, "lng": 141.3486081, "cat": "meal", "zone": "狸小路 6 丁目", "day": "D3・D5", "note": "時髦居酒屋，主打羽釜現煮白飯、海鮮下酒菜與日本酒", "dist": 1.7}, {"id": 12, "name": "神宮茶屋", "lat": 43.0552173, "lng": 141.3093975, "cat": "cafe", "zone": "圓山公園", "day": "D6", "note": "北海道神宮境內茶屋，參拜完必吃熱呼呼現烤福レ餅", "dist": 1.56}, {"id": 13, "name": "Saera 咖啡與三明治店（さえら）", "lat": 43.0602379, "lng": 141.3543745, "cat": "cafe", "zone": "大通", "day": "D5", "note": "大通地下 B3 排隊名店，帝王蟹＋水果三明治最受歡迎", "dist": 2.16}, {"id": 14, "name": "烤羊肉 羊八 札幌本店", "lat": 43.0532042, "lng": 141.3503816, "cat": "meal", "zone": "薄野", "day": "D2", "note": "12/18 20:00 已預約！全程專人桌邊代烤成吉思汗烤肉", "dist": 1.94}, {"id": 15, "name": "札幌沾麵 風來堂", "lat": 43.043357, "lng": 141.370535, "cat": "meal", "zone": "豐平・較偏東", "day": "彈性", "note": "濃厚味噌沾麵名店，位在學園前站附近（離其他點較遠）", "dist": 3.88}, {"id": 16, "name": "CURRY YA! CONG", "lat": 43.0382007, "lng": 141.3524966, "cat": "curry", "zone": "中島公園南", "day": "D3", "note": "中島公園南側質感湯咖哩，搭南北線到幌平橋站", "dist": 3.05}, {"id": 17, "name": "Sports Depo（北9條東）", "lat": 43.0732987, "lng": 141.3596253, "cat": "util", "zone": "札幌站北側", "day": "D1・D5", "note": "大型運動與滑雪裝備賣場，臨時補護具或雪鏡很方便", "dist": 3.03}, {"id": 18, "name": "Workman Plus 札幌八軒店", "lat": 43.0840067, "lng": 141.3241184, "cat": "util", "zone": "西區八軒", "day": "D1・D5", "note": "高 CP 值防寒防水機能服飾", "dist": 2.8}, {"id": 19, "name": "Lumière et ombre", "lat": 43.0396121, "lng": 141.3264601, "cat": "cafe", "zone": "圓山南側", "day": "D5・D6", "note": "大人系法式巧克力與蛋糕專賣，近市電西線 14 條", "dist": 2.15}, {"id": 20, "name": "MORGANITE（住宿）", "lat": 43.05896, "lng": 141.3278846, "cat": "util", "zone": "西18丁目", "day": "全程", "note": "本次住宿基地！北 1 條西 19 丁目 2-2，東西線西 18 丁目站步行 4 分鐘", "dist": 0.0}, {"id": 21, "name": "Senshuan（千秋庵 札幌本店）", "lat": 43.0592894, "lng": 141.3530307, "cat": "cafe", "zone": "大通", "day": "D5（必訪）", "note": "必訪！招牌「巴里銅鑼」（歐姆蕾麵皮＋求肥＋鮮奶油紅豆），10:00–18:00 附內用區", "dist": 2.04}, {"id": 22, "name": "GELATERIA La Giostra", "lat": 43.0563848, "lng": 141.3468089, "cat": "cafe", "zone": "狸小路 7 丁目", "day": "D3・D5", "note": "正統義式手工冰淇淋，吃飽後在暖氣房裡吃最過癮", "dist": 1.56}, {"id": 23, "name": "Sushi Shota（鮨 しょう太）", "lat": 43.0625663, "lng": 141.3521734, "cat": "seafood", "zone": "時計台旁", "day": "D5", "note": "高評價握壽司，位在敷島廣場大樓 B1", "dist": 2.01}, {"id": 24, "name": "Majisand", "lat": 43.0578147, "lng": 141.3565852, "cat": "cafe", "zone": "狸小路 1 丁目", "day": "D5", "note": "人氣鮮奶油水果三明治，逛狸小路順手買", "dist": 2.34}, {"id": 25, "name": "Sandria（サンドリア 本店）", "lat": 43.0494283, "lng": 141.3457879, "cat": "cafe", "zone": "中島公園西", "day": "D2・D3", "note": "24 小時手工三明治（JR 札幌站也有販賣機，滑雪早出門超順手）", "dist": 1.8}, {"id": 26, "name": "Medicineman（メディスンマン）", "lat": 43.0443693, "lng": 141.3435483, "cat": "curry", "zone": "中島公園西", "day": "D3", "note": "在地高分湯咖哩名店，湯頭溫潤有層次", "dist": 2.06}, {"id": 27, "name": "札幌工廠（Sapporo Factory）", "lat": 43.0654276, "lng": 141.3624495, "cat": "sight", "zone": "大通東側", "day": "D5", "note": "紅磚商場，12 月中庭有巨型室內聖誕樹＋Montbell 戶外店", "dist": 2.9}, {"id": 28, "name": "Kaisendon Umedo（海鮮丼 UME堂）", "lat": 43.070469, "lng": 141.3202139, "cat": "seafood", "zone": "場外市場", "day": "D5", "note": "場外市場內海鮮丼專賣，與根室杉山水產緊鄰", "dist": 1.42}, {"id": 29, "name": "十勝豚丼 いっぴん 札幌車站店", "lat": 43.0680504, "lng": 141.3514556, "cat": "meal", "zone": "JR 札幌站", "day": "D5・D6", "note": "Stellar Place 6F 炭烤十勝豚丼，搭車前後吃最方便", "dist": 2.17}, {"id": 30, "name": "迴轉壽司 Toriton 圓山店", "lat": 43.0624065, "lng": 141.3204304, "cat": "seafood", "zone": "圓山・西18丁目", "day": "D1・D5", "note": "離住宿走路只要 9 分鐘！北海道必吃迴轉壽司，建議提早抽號", "dist": 0.72}, {"id": 31, "name": "Norseman 大丸札幌店", "lat": 43.067697, "lng": 141.349506, "cat": "cafe", "zone": "JR 札幌站", "day": "D6", "note": "大丸 B1 必搶伴手禮「生ノースマン」，最後一天去機場前買最保鮮", "dist": 2.01}, {"id": 32, "name": "SHO-RIN 薄野本店", "lat": 43.0548876, "lng": 141.3541422, "cat": "curry", "zone": "薄野", "day": "D2・D3", "note": "薄野人氣湯咖哩，開到較晚，滑雪或羊八後宵夜首選", "dist": 2.18}, {"id": 33, "name": "poool - Espresso&Work", "lat": 43.0642918, "lng": 141.3524835, "cat": "cafe", "zone": "札幌站・大通間", "day": "D5", "note": "質感精品義式咖啡店，逛街中途歇腳好地方", "dist": 2.08}, {"id": 34, "name": "Dekitateya 時計台店（できたて屋）", "lat": 43.0632705, "lng": 141.3533782, "cat": "seafood", "zone": "時計台旁", "day": "D5", "note": "根室花丸旗下炭烤一夜干定食，時計台大樓 B1", "dist": 2.13}, {"id": 35, "name": "圓山公園車站", "lat": 43.0555951, "lng": 141.3182692, "cat": "sight", "zone": "圓山公園", "day": "D6", "note": "東西線地鐵站，由西 18 丁目搭 1 站即達，直結 Maruyama Class 商場", "dist": 0.87}, {"id": 36, "name": "北海道札幌中央市場・場外市場", "lat": 43.0707242, "lng": 141.3207709, "cat": "seafood", "zone": "場外市場", "day": "D5", "note": "距住宿僅 1.4 公里，早場吃海鮮丼與買乾貨", "dist": 1.43}, {"id": 37, "name": "二條市場", "lat": 43.0582956, "lng": 141.358407, "cat": "seafood", "zone": "二條市場", "day": "D5", "note": "市中心海鮮市場，緊鄰狸小路 1 丁目，逛街順路度最高", "dist": 2.48}];
 
 const CAT_META = {
-  curry:   { label: '湯咖哩',   color: 'var(--g-curry)' },
-  seafood: { label: '海鮮壽司', color: 'var(--g-ski)' },
-  meal:    { label: '烤肉正餐', color: 'var(--g-torii)' },
-  cafe:    { label: '甜點咖啡', color: 'var(--g-violet)' },
-  sight:   { label: '神社景點', color: 'var(--g-otaru)' },
-  util:    { label: '住宿裝備', color: 'var(--g-muted)' }
+  curry:   { label: '湯咖哩',   color: 'var(--w-ginger)' },
+  seafood: { label: '海鮮壽司', color: 'var(--w-ski)' },
+  meal:    { label: '烤肉正餐', color: 'var(--w-berry)' },
+  cafe:    { label: '甜點咖啡', color: 'var(--w-violet)' },
+  sight:   { label: '神社景點', color: 'var(--w-otaru)' },
+  util:    { label: '住宿裝備', color: 'var(--w-muted)' }
 };
 
+let isDay = false;
+let snowOn = true;
 let planMode = 'A';
 let activeSection = 'plan';
 let activeDay = 'ALL';
@@ -859,6 +1366,19 @@ let selectedPlaceId = 20;
 
 function mapUrl(q) {
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+}
+
+function toggleDayNight() {
+  isDay = !isDay;
+  document.getElementById('winterApp').classList.toggle('theme-day', isDay);
+  document.documentElement.classList.toggle('day-body', isDay);
+  document.getElementById('themeBtn').textContent = isDay ? '☀️ 雪日中｜切雪夜' : '🌙 雪夜中｜切雪日';
+}
+
+function toggleSnow() {
+  snowOn = !snowOn;
+  document.getElementById('winterApp').classList.toggle('no-snow', !snowOn);
+  document.getElementById('snowBtn').textContent = snowOn ? '❄️ 下雪中' : '❄️ 已暫停';
 }
 
 function buildDays(plan) {
@@ -1098,11 +1618,11 @@ function renderItinerary() {
       const picksHtml = s.picks ? `<div class="place-links">` + s.picks.map(pk => {
         if (pk.id) {
           const p = PLACES.find(x => x.id === pk.id);
-          const col = p.id === 20 ? 'var(--g-torii)' : (CAT_META[p.cat]?.color || 'var(--g-muted)');
+          const col = p.id === 20 ? 'var(--w-gold)' : (CAT_META[p.cat]?.color || 'var(--w-muted)');
           const short = p.name.split('（')[0];
           return `<a class="place-btn" href="${mapUrl(p.name)}" target="_blank" rel="noopener"><span class="place-btn-dot" style="background:${col}"></span>${short}<span class="place-btn-dist">${p.dist > 0 ? p.dist.toFixed(1) + 'km' : '住宿'}</span></a>`;
         }
-        return `<a class="place-btn" href="${mapUrl(pk.q || pk.label)}" target="_blank" rel="noopener"><span class="place-btn-dot" style="background:var(--g-ski)"></span>${pk.label}</a>`;
+        return `<a class="place-btn" href="${mapUrl(pk.q || pk.label)}" target="_blank" rel="noopener"><span class="place-btn-dot" style="background:var(--w-ski)"></span>${pk.label}</a>`;
       }).join('') + `</div>` : '';
 
       return `
@@ -1161,7 +1681,7 @@ function renderCityMap() {
       const p = PLACES.find(x => x.id === id);
       return `${X(p.lng).toFixed(1)},${Y(p.lat).toFixed(1)}`;
     }).join(' ');
-    routeSvg = `<polyline points="${pts}" fill="none" stroke="var(--g-ski)" stroke-width="2.6" stroke-dasharray="6 4" opacity="0.8"/>`;
+    routeSvg = `<polyline points="${pts}" fill="none" stroke="var(--w-gold)" stroke-width="2.6" stroke-dasharray="6 4" opacity="0.85"/>`;
   }
 
   const matchDay = p => activeMapDay === 'ALL' || p.id === 20 || p.day.includes(activeMapDay);
@@ -1173,32 +1693,32 @@ function renderCityMap() {
     const active = matchDay(p);
     const isHome = p.id === 20;
     const isSel = p.id === selectedPlaceId;
-    const col = (isHome || p.id === 8 || p.id === 21) ? 'var(--g-torii)' : (CAT_META[p.cat]?.color || 'var(--g-muted)');
+    const col = isHome ? 'var(--w-gold)' : ((p.id === 8 || p.id === 21) ? 'var(--w-berry)' : (CAT_META[p.cat]?.color || 'var(--w-muted)'));
     const r = isHome ? 9.5 : (isSel ? 8.5 : ((p.id === 8 || p.id === 21) ? 7.5 : (active ? 6.2 : 4.5)));
 
     if (isSel) {
-      dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r + 6}" fill="none" stroke="${col}" stroke-width="2.2" opacity="0.55"/>`;
+      dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r + 6}" fill="none" stroke="${col}" stroke-width="2.2" opacity="0.6"/>`;
     }
-    dots += `<g style="cursor:pointer" opacity="${active ? 1 : 0.2}" onclick="selectPlace(${p.id})">`;
+    dots += `<g style="cursor:pointer" opacity="${active ? 1 : 0.22}" onclick="selectPlace(${p.id})">`;
     dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="transparent"/>`;
-    dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${col}" stroke="var(--g-surface)" stroke-width="2"/>`;
+    dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${col}" stroke="var(--w-surface)" stroke-width="2"/>`;
     if (isHome) {
-      dots += `<text x="${x.toFixed(1)}" y="${(y - 13).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--g-torii)" paint-order="stroke" stroke="var(--g-bg)" stroke-width="3.5">MORGANITE 住宿</text>`;
+      dots += `<text x="${x.toFixed(1)}" y="${(y - 13).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--w-gold)" paint-order="stroke" stroke="var(--w-bg)" stroke-width="3.5">MORGANITE 住宿</text>`;
     } else if (active && (keyLabels.has(p.id) || isSel || activeMapDay !== 'ALL')) {
       const short = p.id === 8 ? '諏訪神社★' : (p.id === 21 ? '千秋庵★' : p.name.split('（')[0].replace('北海道札幌中央市場・','').replace('札幌沾麵 ','').replace('烤羊肉 ','').replace('迴轉壽司 ','').replace('雅瑪多運輸 ','黑貓').replace('Workman Plus ','Workman ').slice(0, 11));
       const dy = (p.id === 14 || p.id === 2 || p.id === 3) ? 16 : -11;
-      dots += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${(isSel || p.id === 8 || p.id === 21) ? '800' : '600'}" fill="var(--g-ink)" paint-order="stroke" stroke="var(--g-bg)" stroke-width="3.5">${short}</text>`;
+      dots += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${(isSel || p.id === 8 || p.id === 21) ? '800' : '600'}" fill="var(--w-ink)" paint-order="stroke" stroke="var(--w-bg)" stroke-width="3.5">${short}</text>`;
     }
     dots += `</g>`;
   });
 
   svg.innerHTML = `
-    <ellipse cx="${X(141.310).toFixed(1)}" cy="${Y(43.053).toFixed(1)}" rx="44" ry="36" fill="color-mix(in srgb, var(--g-otaru) 13%, transparent)"/>
-    <rect x="${X(141.337).toFixed(1)}" y="${(Y(43.060) - 5).toFixed(1)}" width="${(X(141.356) - X(141.337)).toFixed(1)}" height="10" rx="5" fill="color-mix(in srgb, var(--g-otaru) 18%, transparent)"/>
-    <polyline points="${tozai}" fill="none" stroke="var(--g-curry)" stroke-width="3.2" opacity="0.4" stroke-linecap="round"/>
-    <polyline points="${namboku}" fill="none" stroke="var(--g-otaru)" stroke-width="3.2" opacity="0.4" stroke-linecap="round"/>
-    <text x="${X(141.3635).toFixed(1)}" y="${(Y(43.0615) - 7).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--g-curry)">東西線</text>
-    <text x="${(X(141.3548) + 7).toFixed(1)}" y="${Y(43.0385).toFixed(1)}" font-size="10.5" font-weight="700" fill="var(--g-otaru)">南北線</text>
+    <ellipse cx="${X(141.310).toFixed(1)}" cy="${Y(43.053).toFixed(1)}" rx="44" ry="36" fill="color-mix(in srgb, var(--w-otaru) 14%, transparent)"/>
+    <rect x="${X(141.337).toFixed(1)}" y="${(Y(43.060) - 5).toFixed(1)}" width="${(X(141.356) - X(141.337)).toFixed(1)}" height="10" rx="5" fill="color-mix(in srgb, var(--w-otaru) 20%, transparent)"/>
+    <polyline points="${tozai}" fill="none" stroke="var(--w-ginger)" stroke-width="3.2" opacity="0.45" stroke-linecap="round"/>
+    <polyline points="${namboku}" fill="none" stroke="var(--w-otaru)" stroke-width="3.2" opacity="0.45" stroke-linecap="round"/>
+    <text x="${X(141.3635).toFixed(1)}" y="${(Y(43.0615) - 7).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--w-ginger)">東西線</text>
+    <text x="${(X(141.3548) + 7).toFixed(1)}" y="${Y(43.0385).toFixed(1)}" font-size="10.5" font-weight="700" fill="var(--w-otaru)">南北線</text>
     ${routeSvg}
     ${dots}
   `;
@@ -1209,7 +1729,7 @@ function selectPlace(id) {
   const p = PLACES.find(x => x.id === id);
   if (!p) return;
   renderCityMap();
-  const meta = CAT_META[p.cat] || { label: p.cat, color: 'var(--g-muted)' };
+  const meta = CAT_META[p.cat] || { label: p.cat, color: 'var(--w-muted)' };
   document.getElementById('mapSheet').innerHTML = `
     <div class="map-sheet-head">
       <h3 class="map-sheet-name">${p.name}</h3>
@@ -1231,8 +1751,8 @@ function renderDirectory() {
 
   document.getElementById('dirCount').textContent = `顯示 ${list.length} / ${PLACES.length} 個地點（依距 MORGANITE 由近到遠）`;
   document.getElementById('dirGrid').innerHTML = list.map(p => {
-    const meta = CAT_META[p.cat] || { label: p.cat, color: 'var(--g-muted)' };
-    const col = p.id === 20 ? 'var(--g-torii)' : meta.color;
+    const meta = CAT_META[p.cat] || { label: p.cat, color: 'var(--w-muted)' };
+    const col = p.id === 20 ? 'var(--w-gold)' : meta.color;
     return `
       <article class="dir-card">
         <div class="dir-card-top">
