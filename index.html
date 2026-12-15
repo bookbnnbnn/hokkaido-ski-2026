@@ -1028,7 +1028,7 @@
         </div>
         <div class="hero-links">
           <a class="chip-link" href="https://maps.app.goo.gl/k9rpUkzy2uRnpXk76?g_st=i" target="_blank" rel="noopener">原 Google 清單</a>
-          <a class="chip-link" href="https://www.google.com/maps/place/MORGANITE/@43.0588865,141.3276734,19z" target="_blank" rel="noopener">住宿 MORGANITE</a>
+          <a class="chip-link" href="https://maps.app.goo.gl/4TLYxZjcnBXmwDHE9" target="_blank" rel="noopener">住宿 MORGANITE</a>
         </div>
       </div>
 
@@ -1364,8 +1364,14 @@ let activeMapDay = 'ALL';
 let activeCat = 'ALL';
 let selectedPlaceId = 20;
 
+const HOTEL_URL = 'https://maps.app.goo.gl/4TLYxZjcnBXmwDHE9';
+
 function mapUrl(q) {
-  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+  if (!q) return HOTEL_URL;
+  if (typeof q === 'string' && q.indexOf('MORGANITE') !== -1) return HOTEL_URL;
+  const clean = String(q).replace(/（[^）]*）/g, '').trim();
+  const hasRegion = /札幌|小樽|新千歳|新千歲|朝里|手稲|手稻|北海道|Sapporo|Otaru/i.test(clean);
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(hasRegion ? clean : clean + ' 札幌');
 }
 
 function toggleDayNight() {
